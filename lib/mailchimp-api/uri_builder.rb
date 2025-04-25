@@ -1,0 +1,37 @@
+# frozen_string_literal: true
+
+module MailchimpAPI
+  class URIBuilder
+    class << self
+      def call(url:, path:, query:)
+        uri =
+          if path.start_with?("/")
+            call(url: url, path: path[1, path.size - 1], query: nil)
+          elsif path.start_with?("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")
+            URI.join(url, "/" + path)
+          else
+            URI.join(url, path)
+          end
+
+        add_query_params(uri, query)
+        uri
+      end
+
+      private
+
+      def add_query_params(uri, query)
+        return if !query || query.empty?
+
+        # We should merge query params with uri query params to not remove them
+        uri_query_string = uri.query
+
+        if uri_query_string && !uri_query_string.empty?
+          old_query = URI.decode_www_form(uri_query_string).to_h
+          query = old_query.transform_keys!(&:to_sym).merge!(query.transform_keys(&:to_sym))
+        end
+
+        uri.query = URI.encode_www_form(query)
+      end
+    end
+  end
+end

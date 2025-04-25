@@ -1,0 +1,6 @@
+--readme README.md
+--title 'Mailchimp REST API Gem Documentation'
+--charset utf-8
+--markup markdown
+--markup-provider redcarpet
+lib/**/*.rb'
