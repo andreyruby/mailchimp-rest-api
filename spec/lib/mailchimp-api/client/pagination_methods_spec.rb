@@ -135,7 +135,7 @@ RSpec.describe MailchimpAPI::Client::PaginationMethods do
           .and_return(next_response, nil)
 
         items = []
-        client.each_page_item(response, :items) { |item| items << item }
+        client.each_page_item(response, items: :items) { |item| items << item }
 
         expect(items).to eq ["item1", "item2", "item3", "item4"]
       end
@@ -143,7 +143,7 @@ RSpec.describe MailchimpAPI::Client::PaginationMethods do
 
     context "when block is not given" do
       it "returns an enumerator" do
-        enumerator = client.each_page_item(response, :items)
+        enumerator = client.each_page_item(response, items: :items)
         expect(enumerator).to be_a(Enumerator)
       end
     end

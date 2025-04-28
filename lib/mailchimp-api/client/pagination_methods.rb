@@ -39,11 +39,11 @@ module MailchimpAPI
         yield(page) while (page = next_page(page))
       end
 
-      def each_page_item(response, items_field_name, &block)
-        return enum_for(:each_page_item, response, items_field_name) unless block
+      def each_page_item(response, items:, &block)
+        return enum_for(:each_page_item, response, items: items) unless block
 
         each_page(response) do |page|
-          page.body.fetch(items_field_name).each(&block)
+          page.body.fetch(items).each(&block)
         end
       end
     end
