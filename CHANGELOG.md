@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2025-04-28
+
 - Add audience/interest_categories APIs
 - Add audience/interests APIs
 - Add audience/webhooks APIs
