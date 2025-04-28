@@ -106,8 +106,9 @@ client = MailchimpAPI::Client.new(
 We have two specific methods:
 
 - `MailchimpAPI#each_page(response)` - iterates over current and each next page
-- `MailchimpAPI#each_page_item(response, items_field_name)` - iterates over
-  items on each page
+  response
+- `MailchimpAPI#each_page_item(response, items: :members)` - iterates over
+  each item (each member in this case)
 
 Example:
 
@@ -118,7 +119,7 @@ MailchimpAPI.each_page(first_page) do |response|
   puts response.body
 end
 
-MailchimpAPI.each_page_item(first_page, :members) do |item|
+MailchimpAPI.each_page_item(first_page, items: :members) do |item|
   puts item[:email_address]
 end
 ```
