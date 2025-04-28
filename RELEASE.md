@@ -2,13 +2,13 @@
 
 1. Check documentation
 
-```
+```console
 yard doc --no-cache --quiet && yard stats --list-undoc
 ```
 
 1. Run and fix all warnings
 
-```
+```console
 pip3 install codespell \
   && gem update --system \
   && bundle update && bundle update --bundler \
@@ -24,7 +24,7 @@ pip3 install codespell \
 
 1. Repeat
 
-```
+```console
 bundle update \
   && BUNDLE_GEMFILE=gemfiles/2.4.22.gemfile bundle update \
   && BUNDLE_GEMFILE=gemfiles/2.5.23.gemfile bundle update \
@@ -52,19 +52,19 @@ sed --null-data --in-place \
 
 1. Add CHANGELOG, README notices, test them:
 
-```
+```console
 mdl README.md RELEASE.md CHANGELOG.md
 ```
 
 1. Checkout to new release branch
 
-```
+```console
 git co -b "v$(cat "VERSION")"
 ```
 
 1. Commit all changes.
 
-```
+```console
 git add . && git commit -m "Release v$(cat "VERSION")"
 git push origin "v$(cat "VERSION")"
 ```
@@ -73,7 +73,7 @@ git push origin "v$(cat "VERSION")"
 
 1. Add tag
 
-```
+```console
 git checkout master
 git pull --rebase origin master
 git tag -a v$(cat "VERSION") -m v$(cat "VERSION")
@@ -83,7 +83,7 @@ git push origin --tags
 
 1. Push new gem version
 
-```
+```console
 gem build mailchimp-rest-api.gemspec
 gem push mailchimp-rest-api-$(cat "VERSION").gem
 ```

@@ -29,8 +29,11 @@ RSpec.describe MailchimpAPI::Client do
 
   describe "resources" do
     resources = {
+      audience_interest_categories: MailchimpAPI::Audience::InterestCategories,
+      audience_interests: MailchimpAPI::Audience::Interests,
+      audience_member_tags: MailchimpAPI::Audience::MemberTags,
       audience_members: MailchimpAPI::Audience::Members,
-      audience_member_tags: MailchimpAPI::Audience::MemberTags
+      audience_webhooks: MailchimpAPI::Audience::Webhooks
     }
 
     resources.each do |method_name, resource_class|

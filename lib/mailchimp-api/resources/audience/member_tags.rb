@@ -4,13 +4,13 @@ module MailchimpAPI
   module Audience
     class MemberTags < Resource
       module APIs
-        def list(audience_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{audience_id}/members/#{subscriber_hash(email)}/tags"
+        def list(list_id, email, query: nil, body: nil, headers: nil)
+          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
           client.get(path, query: query, body: body, headers: headers)
         end
 
-        def create(audience_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{audience_id}/members/#{subscriber_hash(email)}/tags"
+        def create(list_id, email, query: nil, body: nil, headers: nil)
+          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
           client.post(path, query: query, body: body, headers: headers)
         end
       end
