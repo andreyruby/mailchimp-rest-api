@@ -35,8 +35,11 @@ module MailchimpAPI
 
     # Resources
     def_delegators :@client,
+      :audience_interest_categories,
+      :audience_interests,
+      :audience_member_tags,
       :audience_members,
-      :audience_member_tags
+      :audience_webhooks
 
     def client
       raise "#{name}.client must be set" unless @client
@@ -48,8 +51,11 @@ end
 
 require_relative "mailchimp-api/resource"
 require_relative "mailchimp-api/resources/audience/utils/subscriber_hash"
+require_relative "mailchimp-api/resources/audience/interest_categories"
+require_relative "mailchimp-api/resources/audience/interests"
 require_relative "mailchimp-api/resources/audience/member_tags"
 require_relative "mailchimp-api/resources/audience/members"
+require_relative "mailchimp-api/resources/audience/webhooks"
 require_relative "mailchimp-api/batch_request"
 require_relative "mailchimp-api/client/api_methods"
 require_relative "mailchimp-api/client/batch_methods"

@@ -28,8 +28,11 @@ RSpec.describe MailchimpAPI do
   end
 
   {
+    audience_interest_categories: MailchimpAPI::Audience::InterestCategories,
+    audience_interests: MailchimpAPI::Audience::Interests,
+    audience_member_tags: MailchimpAPI::Audience::MemberTags,
     audience_members: MailchimpAPI::Audience::Members,
-    audience_member_tags: MailchimpAPI::Audience::MemberTags
+    audience_webhooks: MailchimpAPI::Audience::Webhooks
   }.each do |resource_method, resource_class|
     describe "##{resource_method}" do
       it "delegates ##{resource_method} method to client" do

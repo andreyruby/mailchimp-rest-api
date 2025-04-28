@@ -60,6 +60,52 @@ MailchimpAPI.audience_members.create(audience_id, body: body)
 - `response.success?` - checks HTTP status code is 2xx
 - `response.failed?` - checks HTTP status code is not 2xx
 
+## Errors
+
+All error classes inherit from `MailchimpAPI::Error` and provide:
+
+- `error_type` - Error type returned by Mailchimp
+- `error_title` - Error title or response error class name
+- `error_status` - Error status or HTTP status
+- `error_detail` - Error description from Mailchimp
+- `error_fields` - Field-specific errors
+- `error_instance` - Error ID from Mailchimp
+- `response` - Response object
+- `request` - Request object
+
+MailchimpAPI provides specific error classes for different types of errors:
+
+### Network Errors
+
+- `MailchimpAPI::Errors::NetworkError` - Raised when a network error occurs
+  during request execution
+
+### HTTP Status Code Errors
+
+- `MailchimpAPI::Errors::BadRequest` (400) - Invalid request parameters
+- `MailchimpAPI::Errors::Unauthorized` (401) - Invalid API key
+- `MailchimpAPI::Errors::Forbidden` (403) - Insufficient permissions
+- `MailchimpAPI::Errors::NotFound` (404) - Resource not found
+- `MailchimpAPI::Errors::MethodNotAllowed` (405) - HTTP method not allowed
+- `MailchimpAPI::Errors::RequestURITooLong` (414) - Request URI too long
+- `MailchimpAPI::Errors::UnprocessableEntity` (422) - Request validation failed
+- `MailchimpAPI::Errors::UpgradeRequired` (426) - API version upgrade required
+- `MailchimpAPI::Errors::TooManyRequests` (429) - Rate limit exceeded
+- `MailchimpAPI::Errors::ServerError` (5xx) - Mailchimp server error
+
+Example:
+
+```ruby
+begin
+  MailchimpAPI.audience_members.create(audience_id, body: body)
+rescue MailchimpAPI::Errors::UnprocessableEntity => e
+  puts "Validation failed: #{e.error_detail}"
+  puts "Field errors: #{e.error_fields}"
+rescue MailchimpAPI::Errors::NetworkError => e
+  puts "Network error: #{e.error_detail}"
+end
+```
+
 ## Configuration options
 
 MailchimpAPI client accepts this additional options:
@@ -128,13 +174,46 @@ end
 
 ...
 
-## Errors
-
-...
-
 ## APIs
 
-...
+### Audience Members
+
+- List `MailchimpAPI.audience_members.get(audience_id)`
+- Create `MailchimpAPI.audience_members.create(audience_id, body: body)`
+- Show `MailchimpAPI.audience_members.show(audience_id, email)`
+- Update `MailchimpAPI.audience_members.update(audience_id, email, body: body)`
+- Add or Update `MailchimpAPI.audience_members.add_or_update(audience_id, email, body: body)`
+- Archive `MailchimpAPI.audience_members.delete(audience_id, email)`
+- Delete Permanently `MailchimpAPI.audience_members.delete(audience_id, email)`
+
+### Audience Member Tags
+
+- List `MailchimpAPI.audience_member_tags.get(audience_id, email)`
+- Create `MailchimpAPI.audience_member_tags.create(audience_id, email, body: body)`
+
+### Audience Webhooks
+
+- List `MailchimpAPI.audience_webhooks.get(audience_id)`
+- Create `MailchimpAPI.audience_webhooks.create(audience_id, body: body)`
+- Show `MailchimpAPI.audience_webhooks.show(audience_id, webhook_id)`
+- Update `MailchimpAPI.audience_webhooks.update(audience_id, webhook_id, body: body)`
+- Delete `MailchimpAPI.audience_webhooks.delete(audience_id, webhook_id)`
+
+### Audience Interest Categories
+
+- List `MailchimpAPI.audience_interest_categories.get(audience_id)`
+- Create `MailchimpAPI.audience_interest_categories.create(audience_id, body: body)`
+- Show `MailchimpAPI.audience_interest_categories.show(audience_id, webhook_id)`
+- Update `MailchimpAPI.audience_interest_categories.update(audience_id, webhook_id, body: body)`
+- Delete `MailchimpAPI.audience_interest_categories.delete(audience_id, webhook_id)`
+
+### Audience Interests
+
+- List `MailchimpAPI.audience_interests.get(audience_id)`
+- Create `MailchimpAPI.audience_interests.create(audience_id, body: body)`
+- Show `MailchimpAPI.audience_interests.show(audience_id, webhook_id)`
+- Update `MailchimpAPI.audience_interests.update(audience_id, webhook_id, body: body)`
+- Delete `MailchimpAPI.audience_interests.delete(audience_id, webhook_id)`
 
 ## Development
 
