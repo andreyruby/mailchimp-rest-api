@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2025-04-29
+
+- Add YARD documentation
 - Add audience/segments APIs
    - List segments
    - Create segment

@@ -47,11 +47,7 @@ response = MailchimpAPI.audience_members.create(
   }
 )
 
-if response.success?
-  puts "Member added successfully!"
-else
-  puts "Failed to add member: #{response.body['detail']}"
-end
+puts response.body[:status]
 ```
 
 ## Configuration
@@ -105,11 +101,11 @@ You can make HTTP requests directly:
 
 ```ruby
 # GET request
-response = MailchimpAPI.get('/lists/audience_id/members')
+response = MailchimpAPI.get('/lists/<list_id>/members')
 
 # POST request
 response = MailchimpAPI.post(
-  '/lists/audience_id/members',
+  '/lists/<list_id>/members',
   body: { email_address: 'user@example.com' }
 )
 ```
@@ -162,40 +158,81 @@ Available error classes:
 - `TooManyRequests` (429) - Rate limit exceeded
 - `ServerError` (5xx) - Mailchimp server error
 
-## API Resources
+## Resources
 
-### Audience Members
+Most resources support this APIs:
 
-```ruby
-# List members
-MailchimpAPI.audience_members.get(audience_id)
+- `list` - List items
+- `create` - Create new item
+- `show` - Get item details
+- `update` - Update item
+- `delete` - Delete item
+- `each` - Iterate through items
 
-# Create member
-MailchimpAPI.audience_members.create(audience_id, body: {
-  email_address: 'user@example.com',
-  status: 'subscribed'
-})
+### MailchimpAPI.audience_members
 
-# Get member
-MailchimpAPI.audience_members.show(audience_id, 'user@example.com')
+- `list(list_id)` - List members
+- `create(list_id, body: { email_address: 'x', status: 'x' })` - Add member
+- `show(list_id, email)` - Get member
+- `update(list_id, email, body: { status: 'x' })` - Update member
+- `archive(list_id, email)` - Archive member
+- `add_or_update(list_id, email, body: { status: 'x' })` - Upsert member
+- `delete_permanent(list_id, email)` - Permanently delete
+- `each(list_id)` - Iterate members
 
-# Update member
-MailchimpAPI.audience_members.update(audience_id, 'user@example.com', body: {
-  status: 'unsubscribed'
-})
+### MailchimpAPI.audience_member_tags
 
-# Add or update member
-MailchimpAPI.audience_members.add_or_update(audience_id, 'user@example.com', body: {
-  status: 'subscribed'
-})
+- `list(list_id, email)` - List tags
+- `create(list_id, email, body: { tags: [{name: 'x'}] })` - Add tags
+- `each(list_id, email)` - Iterate tags
 
-# Archive member
-MailchimpAPI.audience_members.delete(audience_id, 'user@example.com')
-```
+### MailchimpAPI.audience_segments
+
+- `list(list_id)` - List segments
+- `create(list_id, body: { name: 'x' })` - Create segment
+- `show(list_id, segment_id)` - Get segment
+- `update(list_id, segment_id, body: { name: 'x' })` - Update segment
+- `delete(list_id, segment_id)` - Delete segment
+- `batch_add_or_remove_members(list_id, segment_id, body: { members_to_add: [] })` - Bulk modify
+- `each(list_id)` - Iterate segments
+
+### MailchimpAPI.audience_segment_members
+
+- `list(list_id, segment_id)` - List segment members
+- `create(list_id, segment_id, body: { email_address: 'x' })` - Add segment member
+- `delete(list_id, segment_id, email)` - Remove segment member
+- `each(list_id, segment_id)` - Iterate segment members
+
+### MailchimpAPI.audience_interest_categories
+
+- `list(list_id)` - List categories
+- `create(list_id, body: { title: 'x', type: 'x' })` - Create category
+- `show(list_id, category_id)` - Get category
+- `update(list_id, category_id, body: { title: 'x' })` - Update category
+- `delete(list_id, category_id)` - Delete category
+- `each(list_id)` - Iterate categories
+
+### MailchimpAPI.audience_interests
+
+- `list(list_id, category_id)` - List interests
+- `create(list_id, category_id, body: { name: 'x' })` - Create interest
+- `show(list_id, category_id, interest_id)` - Get interest
+- `update(list_id, category_id, interest_id, body: { name: 'x' })` - Update interest
+- `delete(list_id, category_id, interest_id)` - Delete interest
+- `each(list_id, category_id)` - Iterate interests
+
+### MailchimpAPI.audience_webhooks
+
+- `list(list_id)` - List webhooks
+- `create(list_id, body: { url: 'x', events: {} })` - Create webhook
+- `show(list_id, webhook_id)` - Get webhook
+- `update(list_id, webhook_id, body: { events: {} })` - Update webhook
+- `delete(list_id, webhook_id)` - Delete webhook
+- `each(list_id)` - Iterate webhooks
 
 ### Pagination
 
-All resources support pagination through the `each` method:
+Most resources support pagination through the `each` method:
 
 ```ruby
 # Iterate through all members
