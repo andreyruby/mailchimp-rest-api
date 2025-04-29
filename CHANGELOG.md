@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2025-04-29
+
 - Remove `Client#each_page`, `Client#each_page_item`, `Client#next_page` methods
 - Add `<Resource>#each` method instead of `Client#each_page`,
   `Client#each_page_item`, `Client#next_page` methods. It iterates over each
