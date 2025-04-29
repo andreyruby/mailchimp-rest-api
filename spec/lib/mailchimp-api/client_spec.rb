@@ -15,10 +15,10 @@ RSpec.describe MailchimpAPI::Client do
   describe "#new" do
     it "constructs client with provided params" do
       expect(client).to be_a described_class
-      expect(client.api_key).to eq "APIKEY-DC"
-      expect(client.api_url).to eq "https://DC.api.mailchimp.com/3.0/"
-      expect(client.authorization_token).to eq "Bearer APIKEY-DC"
-      expect(client.config).to equal config
+      expect(client.instance_variable_get(:@api_key)).to eq "APIKEY-DC"
+      expect(client.instance_variable_get(:@api_url)).to eq "https://DC.api.mailchimp.com/3.0/"
+      expect(client.instance_variable_get(:@authorization_token)).to eq "Bearer APIKEY-DC"
+      expect(client.instance_variable_get(:@config)).to equal config
     end
 
     it "shows error if api key has invalid format" do

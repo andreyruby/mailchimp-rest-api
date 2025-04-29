@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 module MailchimpAPI
-  #
-  # Builds MailchimpAPI::Errors::NetowrkError error
-  #
+  # Internal class for building network error instances
+  # @api private
   class NetworkErrorBuilder
-    # List of possible Network errors
+    # List of network-related error classes that should be wrapped in NetworkError
+    # @return [Array<Class>] Array of error classes that indicate network issues
     ERRORS = [
       IOError,
       Errno::ECONNABORTED,
@@ -20,13 +20,10 @@ module MailchimpAPI
     ].freeze
 
     class << self
-      # Builds NetworkError instance
-      #
-      # @param request [Request] Original request
-      # @param error [StandardError] Original error
-      #
-      # @return [Errors::NetworkError] Built NetworkError
-      #
+      # Creates a new network error instance
+      # @param request [Request] The original request that failed
+      # @param error [StandardError] The original network error
+      # @return [Errors::NetworkError] Wrapped network error instance
       def call(request:, error:)
         Errors::NetworkError.new(error.message, request: request, error: error)
       end

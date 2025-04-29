@@ -3,11 +3,11 @@
 require "net/http"
 
 module MailchimpAPI
-  #
-  # Builds MailchimpAPI::FailedRequest error
-  #
+  # Internal class for building failed request error instances
+  # @api private
   class FailedRequestErrorBuilder
-    # Matchings for Net::HTTP response class to MailchimpAPI::Error class
+    # Maps HTTP response classes to corresponding Mailchimp API error classes
+    # @return [Hash] Mapping of Net::HTTP response classes to MailchimpAPI::Error classes
     RESPONSE_ERROR_MAP = {
       Net::HTTPBadRequest => Errors::BadRequest,                     # 400
       Net::HTTPUnauthorized => Errors::Unauthorized,                 # 401
@@ -22,13 +22,10 @@ module MailchimpAPI
     }.freeze
 
     class << self
-      # Builds FailedRequestError instance
-      #
-      # @param request [Request] Original request
-      # @param response [Response] Original response
-      #
-      # @return [Errors::FailedRequestError] error object
-      #
+      # Creates a new error instance based on the HTTP response
+      # @param request [Request] The original request that failed
+      # @param response [Response] The response containing the error
+      # @return [Errors::FailedRequest] Appropriate error instance
       def call(request:, response:)
         http_response = response.http_response
         error_message = "#{http_response.code} #{http_response.message}"
@@ -39,6 +36,9 @@ module MailchimpAPI
 
       private
 
+      # Determines the appropriate error class based on the HTTP response
+      # @param http_response [Net::HTTPResponse] The HTTP response
+      # @return [Class] The appropriate MailchimpAPI::Error class
       def find_error_class(http_response)
         found_class = RESPONSE_ERROR_MAP.keys.find { |http_error_class| http_response.is_a?(http_error_class) }
         found_class ? RESPONSE_ERROR_MAP[found_class] : Errors::FailedRequest

@@ -1,8 +1,21 @@
 # frozen_string_literal: true
 
 module MailchimpAPI
+  # Internal class for building and manipulating URIs
+  # @api private
   class URIBuilder
     class << self
+      # Builds a URI from base URL, path, and query parameters
+      # @param url [String] Base URL
+      # @param path [String] Path to append to URL
+      # @param query [Hash, nil] Optional query parameters
+      # @return [URI] Built URI with query parameters
+      # @example
+      #   URIBuilder.call(
+      #     url: "https://api.mailchimp.com/3.0",
+      #     path: "lists",
+      #     query: { count: 10 }
+      #   )
       def call(url:, path:, query:)
         uri =
           if path.start_with?("/")

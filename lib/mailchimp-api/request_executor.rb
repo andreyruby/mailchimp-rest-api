@@ -1,18 +1,32 @@
 # frozen_string_literal: true
 
 module MailchimpAPI
+  # Internal class for executing HTTP requests with retry logic
+  # @api private
   class RequestExecutor
-    attr_reader :request, :http_opts, :retries
+    # @return [Request] The request to be executed
+    attr_reader :request
 
+    # @return [Hash] HTTP client configuration options
+    attr_reader :http_opts
+
+    # @return [Hash] Retry configuration options
+    attr_reader :retries
+
+    # Creates a new request executor
+    # @param request [Request] The request to execute
+    # @param http_opts [Hash] HTTP client configuration options
+    # @param retries [Hash] Retry configuration options
     def initialize(request, http_opts: {}, retries: {})
       @request = request
       @http_opts = http_opts
       @retries = retries
     end
 
-    #
-    # @return [Response] Response
-    #
+    # Executes the request with retry logic
+    # @return [Response] The response from the API
+    # @raise [Errors::FailedRequest] If the request fails and cannot be retried
+    # @raise [Errors::NetworkError] If a network error occurs and cannot be retried
     def call
       response = execute_request
       raise FailedRequestErrorBuilder.call(request: request, response: response) if response.failed?
