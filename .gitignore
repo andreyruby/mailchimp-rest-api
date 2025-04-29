@@ -6,6 +6,7 @@
 /pkg/
 /spec/reports/
 /tmp/
+/ai_commands/
 
 # rspec failure tracking
 .rspec_status

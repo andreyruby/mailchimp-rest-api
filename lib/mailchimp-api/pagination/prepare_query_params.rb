@@ -2,8 +2,14 @@
 
 module MailchimpAPI
   module Pagination
+    # Internal class for preparing query parameters for paginated requests
+    # @api private
     class PrepareQueryParams
       class << self
+        # Prepares query parameters for paginated requests
+        # @param query [Hash] Original query parameters
+        # @param items_field [Symbol] Field name containing the items
+        # @return [Hash] Prepared query parameters
         def call(query, items_field:)
           query ||= {}
           query = query.transform_keys(&:to_sym)

@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module MailchimpAPI
-  #
-  # Common interface for all errors
-  #
+  # Base error class for all Mailchimp API errors
   class Error < StandardError
     # @return [Response, nil] Returned response with non-200 status code
     attr_reader :response
@@ -30,14 +28,21 @@ module MailchimpAPI
     attr_reader :error_fields
   end
 
-  #
-  # Namespace for specific MailchimpAPI errors
-  #
+  # Namespace for specific Mailchimp API errors
   module Errors
-    #
     # Raised when Mailchimp responds with any status code except 200, 201, 202, 204
-    #
     class FailedRequest < Error
+      # Initializes a new FailedRequest error
+      # @param message [String, nil] Error message
+      # @param request [Request] The request that failed
+      # @param response [Response] The response received from Mailchimp
+      # @example
+      #   begin
+      #     client.get("/lists/123")
+      #   rescue MailchimpAPI::Errors::FailedRequest => e
+      #     puts e.error_title # => "Resource Not Found"
+      #     puts e.error_detail # => "The requested resource could not be found."
+      #   end
       def initialize(message = nil, request:, response:)
         @request = request
         @response = response
@@ -56,11 +61,19 @@ module MailchimpAPI
       end
     end
 
-    #
-    # Raised when a network raised when executing the request
-    # List of network errors can be found in errors/network_error_builder.rb
-    #
+    # Raised when a network error occurs while executing the request
     class NetworkError < Error
+      # Initializes a new NetworkError
+      # @param message [String, nil] Error message
+      # @param request [Request] The request that failed
+      # @param error [Exception] The original network error
+      # @example
+      #   begin
+      #     client.get("/lists")
+      #   rescue MailchimpAPI::Errors::NetworkError => e
+      #     puts e.error_title # => "Net::OpenTimeout"
+      #     puts e.error_detail # => "execution expired"
+      #   end
       def initialize(message = nil, request:, error:)
         super(message)
         @request = request
@@ -75,43 +88,43 @@ module MailchimpAPI
       end
     end
 
-    # 400
+    # Raised when Mailchimp returns a 400 Bad Request status code
     class BadRequest < FailedRequest
     end
 
-    # 401
+    # Raised when Mailchimp returns a 401 Unauthorized status code
     class Unauthorized < FailedRequest
     end
 
-    # 403
+    # Raised when Mailchimp returns a 403 Forbidden status code
     class Forbidden < FailedRequest
     end
 
-    # 404
+    # Raised when Mailchimp returns a 404 Not Found status code
     class NotFound < FailedRequest
     end
 
-    # 405
+    # Raised when Mailchimp returns a 405 Method Not Allowed status code
     class MethodNotAllowed < FailedRequest
     end
 
-    # 414
+    # Raised when Mailchimp returns a 414 Request URI Too Long status code
     class RequestURITooLong < FailedRequest
     end
 
-    # 422
+    # Raised when Mailchimp returns a 422 Unprocessable Entity status code
     class UnprocessableEntity < FailedRequest
     end
 
-    # 426
+    # Raised when Mailchimp returns a 426 Upgrade Required status code
     class UpgradeRequired < FailedRequest
     end
 
-    # 429
+    # Raised when Mailchimp returns a 429 Too Many Requests status code
     class TooManyRequests < FailedRequest
     end
 
-    # 5xx
+    # Raised when Mailchimp returns a 5xx Server Error status code
     class ServerError < FailedRequest
     end
   end

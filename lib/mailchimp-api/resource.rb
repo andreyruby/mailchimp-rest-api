@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module MailchimpAPI
+  # Base class for all REST APIs collections
+  # @api private
   class Resource
     # @return current client
     attr_reader :client
