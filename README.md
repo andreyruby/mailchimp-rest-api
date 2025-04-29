@@ -185,13 +185,20 @@ MailchimpAPI.audience_members.each(list_id, query: { count: 100 }) { |member| ..
 - List `MailchimpAPI.audience_member_tags.get(audience_id, email)`
 - Create `MailchimpAPI.audience_member_tags.create(audience_id, email, body: body)`
 
-### Audience Webhooks
+### Audience Segments
 
-- List `MailchimpAPI.audience_webhooks.get(audience_id)`
-- Create `MailchimpAPI.audience_webhooks.create(audience_id, body: body)`
-- Show `MailchimpAPI.audience_webhooks.show(audience_id, webhook_id)`
-- Update `MailchimpAPI.audience_webhooks.update(audience_id, webhook_id, body: body)`
-- Delete `MailchimpAPI.audience_webhooks.delete(audience_id, webhook_id)`
+- List `MailchimpAPI.audience_segments.list(list_id)`
+- Create `MailchimpAPI.audience_segments.create(list_id, body: body)`
+- Show `MailchimpAPI.audience_segments.show(list_id, segment_id)`
+- Update `MailchimpAPI.audience_segments.update(list_id, segment_id, body: body)`
+- Delete `MailchimpAPI.audience_segments.delete(list_id, segment_id)`
+- Batch Add/Remove Members `MailchimpAPI.audience_segments.batch_add_or_remove_members(list_id, segment_id, body: body)`
+
+### Audience Segment Members
+
+- List `MailchimpAPI.audience_segment_members.list(list_id, segment_id)`
+- Create `MailchimpAPI.audience_segment_members.create(list_id, segment_id, body: body)`
+- Delete `MailchimpAPI.audience_segment_members.delete(list_id, segment_id, email)`
 
 ### Audience Interest Categories
 
@@ -208,6 +215,14 @@ MailchimpAPI.audience_members.each(list_id, query: { count: 100 }) { |member| ..
 - Show `MailchimpAPI.audience_interests.show(audience_id, webhook_id)`
 - Update `MailchimpAPI.audience_interests.update(audience_id, webhook_id, body: body)`
 - Delete `MailchimpAPI.audience_interests.delete(audience_id, webhook_id)`
+
+### Audience Webhooks
+
+- List `MailchimpAPI.audience_webhooks.get(audience_id)`
+- Create `MailchimpAPI.audience_webhooks.create(audience_id, body: body)`
+- Show `MailchimpAPI.audience_webhooks.show(audience_id, webhook_id)`
+- Update `MailchimpAPI.audience_webhooks.update(audience_id, webhook_id, body: body)`
+- Delete `MailchimpAPI.audience_webhooks.delete(audience_id, webhook_id)`
 
 ## Development
 

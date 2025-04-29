@@ -32,6 +32,8 @@ RSpec.describe MailchimpAPI do
     audience_interests: MailchimpAPI::Audience::Interests,
     audience_member_tags: MailchimpAPI::Audience::MemberTags,
     audience_members: MailchimpAPI::Audience::Members,
+    audience_segment_members: MailchimpAPI::Audience::SegmentMembers,
+    audience_segments: MailchimpAPI::Audience::Segments,
     audience_webhooks: MailchimpAPI::Audience::Webhooks
   }.each do |resource_method, resource_class|
     describe "##{resource_method}" do

@@ -27,18 +27,14 @@ module MailchimpAPI
       :batch_patch_request,
       :batch_delete_request
 
-    # Pagination methods
-    def_delegators :@client,
-      :each_page,
-      :each_page_item,
-      :next_page
-
     # Resources
     def_delegators :@client,
       :audience_interest_categories,
       :audience_interests,
       :audience_member_tags,
       :audience_members,
+      :audience_segment_members,
+      :audience_segments,
       :audience_webhooks
 
     def client
@@ -58,6 +54,8 @@ require_relative "mailchimp-api/resources/audience/interests"
 require_relative "mailchimp-api/resources/audience/member_tags"
 require_relative "mailchimp-api/resources/audience/members"
 require_relative "mailchimp-api/resources/audience/webhooks"
+require_relative "mailchimp-api/resources/audience/segments"
+require_relative "mailchimp-api/resources/audience/segment_members"
 require_relative "mailchimp-api/batch_request"
 require_relative "mailchimp-api/client/api_methods"
 require_relative "mailchimp-api/client/batch_methods"

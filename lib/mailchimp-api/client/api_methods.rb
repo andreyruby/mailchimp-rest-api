@@ -22,6 +22,14 @@ module MailchimpAPI
         Audience::Members.new(self)
       end
 
+      def audience_segments
+        Audience::Segments.new(self)
+      end
+
+      def audience_segment_members
+        Audience::SegmentMembers.new(self)
+      end
+
       def audience_webhooks
         Audience::Webhooks.new(self)
       end

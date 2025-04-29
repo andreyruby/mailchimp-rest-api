@@ -5,6 +5,7 @@ module MailchimpAPI
     class MemberTags < Resource
       module APIs
         include Pagination::ListEachItemHelper
+        include MailchimpAPI::Audience::Utils
 
         def list(list_id, email, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
@@ -21,8 +22,6 @@ module MailchimpAPI
         end
       end
 
-      include MailchimpAPI::Audience::Utils
-      extend MailchimpAPI::Audience::Utils
       include APIs
       extend APIs
     end

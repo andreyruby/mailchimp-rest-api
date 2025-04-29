@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+- Add audience/segments APIs
+   - List segments
+   - Create segment
+   - Show segment
+   - Update segment
+   - Delete segment
+   - Batch add/remove members to segment
+- Add audience/segment_members APIs
+   - List members in segment
+   - Add member to segment
+   - Remove member from segment
+
 ## [0.3.0] - 2025-04-29
 
 - Remove `Client#each_page`, `Client#each_page_item`, `Client#next_page` methods
