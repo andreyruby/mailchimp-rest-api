@@ -30,4 +30,8 @@ RSpec.describe MailchimpAPI::Audience::Webhooks do
     http_method: :delete,
     path: "/lists/%<list_id>s/webhooks/%<webhook_id>s",
     path_args: {list_id: "123", webhook_id: "456"}
+
+  it_behaves_like "each_endpoint",
+    collection_name: :webhooks,
+    path_args: {list_id: "123"}
 end

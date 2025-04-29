@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+- Remove `Client#each_page`, `Client#each_page_item`, `Client#next_page` methods
+- Add `<Resource>#each` method instead of `Client#each_page`,
+  `Client#each_page_item`, `Client#next_page` methods. It iterates over each
+  item on each page.
+
+```ruby
+# before
+MailchimpAPI.each_page_item(MailchimpAPI.audience_members.list(list_id), items: 'members') { |member| ... }
+
+# after
+MailchimpAPI.audience_members.each(list_id) { |member| ... }
+```
+
 ## [0.2.0] - 2025-04-28
 
 - Add audience/interest_categories APIs

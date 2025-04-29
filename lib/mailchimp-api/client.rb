@@ -6,7 +6,6 @@ module MailchimpAPI
 
     include APIMethods
     include BatchMethods
-    include PaginationMethods
 
     attr_reader :api_key, :api_url, :api_version, :authorization_token, :config
 
