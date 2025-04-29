@@ -1,99 +1,144 @@
 # Mailchimp REST API (Marketing)
 
-## Installation
-
-```bash
-bundle add mailchimp-rest-api
-```
+A Ruby gem for interacting with the Mailchimp Marketing API. This gem provides a clean, intuitive interface for working
+with Mailchimp's REST API, featuring automatic retries, pagination support, and comprehensive error handling.
 
 ## Features
 
-- Supported Ruby Versions - *(2.6 .. 3.3), head, jruby-9.4, truffleruby-24*
-- No dependencies;
-- Auto-retries (configured);
-- Pagination methods
+- Supports Ruby versions: 2.6 through 3.3, head, jruby-9.4, truffleruby-24
+- Zero dependencies
+- Configurable auto-retries
+- Built-in pagination support
+- Comprehensive error handling
+- Clean, intuitive API interface
 
-## Usage
+## Installation
 
-```ruby
-# Setup client
-MailchimpAPI.client = MailchimpAPI::Client.new(api_key: ENV['MAILCHIMP_API_KEY'])
+Add this line to your application's Gemfile:
 
-# Call any HTTP API
-MailchimpAPI.post(path, query: query, body: body, headers: headers)
-MailchimpAPI.get(path, query: query, body: body, headers: headers)
-MailchimpAPI.patch(path, query: query, body: body, headers: headers)
-MailchimpAPI.put(path, query: query, body: body, headers: headers)
-MailchimpAPI.delete(path, query: query, body: body, headers: headers)
-
-# Call any defined REST API (defined in lib/resources)
-MailchimpAPI::Audience::Members.show(audience_id, email, query: query)
-MailchimpAPI::Audience::Members.create(audience_id, body: body)
-
-# Or call it via shortcuts (defined in lib/client/api_methods.rb)
-MailchimpAPI.audience_members.show(audience_id, email, query: query)
-MailchimpAPI.audience_members.create(audience_id, body: body)
+```console
+gem 'mailchimp-rest-api'
 ```
 
-### Response
+And then execute:
 
-`Response` object is returned after each `API` request.
+```console
+bundle install
+```
 
-#### Original HTTP response data
+## Quick Start
 
-- `response.http_status` - response HTTP status as Integer
-- `response.http_body` - response body as String
-- `response.http_headers` - response headers as Hash with String keys
-- `response.http_response` - original Net::HTTP::Response object
-- `response.request` - Request object that was used to get this response
+```ruby
+# Configure the client
+MailchimpAPI.client = MailchimpAPI::Client.new(
+  api_key: ENV['MAILCHIMP_API_KEY']
+)
 
-#### Parsed JSON body methods
+# Example: Add a member to an audience
+response = MailchimpAPI.audience_members.create(
+  'audience_id',
+  body: {
+    email_address: 'user@example.com',
+    status: 'subscribed',
+    merge_fields: {
+      FNAME: 'John',
+      LNAME: 'Doe'
+    }
+  }
+)
 
-- `response.body` - parsed JSON body, keys are Symbols
-- `response[:field]` - gets `:field` attribute from parsed body,
-  returns nil if response have no such key
-- `response.fetch(:field)` - gets `:field` attribute from parsed body,
-  raises KeyError if response has no such key
+if response.success?
+  puts "Member added successfully!"
+else
+  puts "Failed to add member: #{response.body['detail']}"
+end
+```
 
-#### Error check methods
+## Configuration
 
-- `response.success?` - checks HTTP status code is 2xx
-- `response.failed?` - checks HTTP status code is not 2xx
+### Client Configuration
 
-## Errors
+The client accepts several configuration options:
 
-All error classes inherit from `MailchimpAPI::Error` and provide:
+```ruby
+client = MailchimpAPI::Client.new(
+  api_key: ENV['MAILCHIMP_API_KEY'],
+  retries: {
+    enabled: true,
+    count: 4,
+    sleep: [0, 0.25, 0.75, 1.5]  # Retry delays in seconds
+  },
+  http_opts: {
+    read_timeout: 30,
+    write_timeout: 30,
+    open_timeout: 30
+  }
+)
+```
 
-- `error_type` - Error type returned by Mailchimp
-- `error_title` - Error title or response error class name
-- `error_status` - Error status or HTTP status
-- `error_detail` - Error description from Mailchimp
-- `error_fields` - Field-specific errors
-- `error_instance` - Error ID from Mailchimp
-- `response` - Response object
-- `request` - Request object
+### Retry Configuration
 
-MailchimpAPI provides specific error classes for different types of errors:
+By default, the client will retry failed requests with the following configuration:
 
-### Network Errors
+- Enabled: true
+- Retry count: 4
+- Delay between retries: 0, 0.25, 0.75, 1.5 seconds
 
-- `MailchimpAPI::Errors::NetworkError` - Raised when a network error occurs
-  during request execution
+Retries are triggered for:
 
-### HTTP Status Code Errors
+- Network errors
+- HTTP status codes: 409, 429, and 5xx responses
 
-- `MailchimpAPI::Errors::BadRequest` (400) - Invalid request parameters
-- `MailchimpAPI::Errors::Unauthorized` (401) - Invalid API key
-- `MailchimpAPI::Errors::Forbidden` (403) - Insufficient permissions
-- `MailchimpAPI::Errors::NotFound` (404) - Resource not found
-- `MailchimpAPI::Errors::MethodNotAllowed` (405) - HTTP method not allowed
-- `MailchimpAPI::Errors::RequestURITooLong` (414) - Request URI too long
-- `MailchimpAPI::Errors::UnprocessableEntity` (422) - Request validation failed
-- `MailchimpAPI::Errors::UpgradeRequired` (426) - API version upgrade required
-- `MailchimpAPI::Errors::TooManyRequests` (429) - Rate limit exceeded
-- `MailchimpAPI::Errors::ServerError` (5xx) - Mailchimp server error
+### HTTP Options
 
-Example:
+You can configure various HTTP options that are passed to `Net::HTTP.start`. Common options include:
+
+- `read_timeout`
+- `write_timeout`
+- `open_timeout`
+
+## API Usage
+
+### Making Requests
+
+You can make HTTP requests directly:
+
+```ruby
+# GET request
+response = MailchimpAPI.get('/lists/audience_id/members')
+
+# POST request
+response = MailchimpAPI.post(
+  '/lists/audience_id/members',
+  body: { email_address: 'user@example.com' }
+)
+```
+
+### Working with Responses
+
+The response object provides several useful methods:
+
+```ruby
+response = MailchimpAPI.get('/some/path')
+
+# Check response status
+response.success?  # true for 2xx status codes
+response.failed?   # true for non-2xx status codes
+
+# Access response data
+response.body      # Parsed JSON body (symbolized keys)
+response[:field]   # Access specific field (returns nil if missing)
+response.fetch(:field)  # Access field (raises KeyError if missing)
+
+# Access HTTP details
+response.http_status
+response.http_body
+response.http_headers
+```
+
+### Error Handling
+
+The gem provides specific error classes for different types of errors:
 
 ```ruby
 begin
@@ -106,138 +151,89 @@ rescue MailchimpAPI::Errors::NetworkError => e
 end
 ```
 
-## Configuration options
+Available error classes:
 
-MailchimpAPI client accepts this additional options:
+- `NetworkError` - Network-related issues
+- `BadRequest` (400) - Invalid request parameters
+- `Unauthorized` (401) - Invalid API key
+- `Forbidden` (403) - Insufficient permissions
+- `NotFound` (404) - Resource not found
+- `UnprocessableEntity` (422) - Request validation failed
+- `TooManyRequests` (429) - Rate limit exceeded
+- `ServerError` (5xx) - Mailchimp server error
 
-- `:retries`
-- `:http_opts`
-
-### Option `:retries`
-
-This is a Hash with retries configuration.
-By default retries are enabled, 4 retries with 0, 0.25, 0.75, 1.5 seconds delay.
-Default config: `{enabled: true, count: 4, sleep: [0, 0.25, 0.75, 1.5]}`.
-New options are merged with defaults.
-Please keep `sleep` array same size as `count`.
-
-Retries happen on any network error, on 409, 429, 5xx response status code.
-
-```ruby
-client = MailchimpAPI::Client.new(
-  retries: {enabled: !Rails.env.test?, count: 5, sleep: [0, 0.25, 0.75, 1.5, 2]}
-  # ...
-)
-```
-
-### Option `:http_opts`
-
-This are the options that are provided to the `Net::HTTP.start` method,
-like `:read_timeout`, `:write_timeout`, etc.
-
-You can find full list of available options here <https://docs.ruby-lang.org/en/master/Net/HTTP.html#method-c-start>
-(Please choose you version of ruby).
-
-By default it is an empty hash.
-
-```ruby
-client = MailchimpAPI::Client.new(
-  http_opts: {read_timeout: 30, write_timeout: 30, open_timeout: 30}
-  # ...
-)
-```
-
-## Pagination
-
-All REST resources have `#each` method. Example:
-
-```ruby
-MailchimpAPI.audience_members.each(list_id) { |member| ... }
-MailchimpAPI.audience_member_tags.each(list_id, member_id) { |tag| ... }
-```
-
-`Each` method accepts `query`, `body` and `headers` as any other API.
-By default it requests 1000 items on each page, but it is configurable through
-`query` parameter. Example:
-
-```ruby
-MailchimpAPI.audience_members.each(list_id, query: { count: 100 }) { |member| ... }
-```
-
-## Request
-
-...
-
-## APIs
+## API Resources
 
 ### Audience Members
 
-- List `MailchimpAPI.audience_members.get(audience_id)`
-- Create `MailchimpAPI.audience_members.create(audience_id, body: body)`
-- Show `MailchimpAPI.audience_members.show(audience_id, email)`
-- Update `MailchimpAPI.audience_members.update(audience_id, email, body: body)`
-- Add or Update `MailchimpAPI.audience_members.add_or_update(audience_id, email, body: body)`
-- Archive `MailchimpAPI.audience_members.delete(audience_id, email)`
-- Delete Permanently `MailchimpAPI.audience_members.delete(audience_id, email)`
+```ruby
+# List members
+MailchimpAPI.audience_members.get(audience_id)
 
-### Audience Member Tags
+# Create member
+MailchimpAPI.audience_members.create(audience_id, body: {
+  email_address: 'user@example.com',
+  status: 'subscribed'
+})
 
-- List `MailchimpAPI.audience_member_tags.get(audience_id, email)`
-- Create `MailchimpAPI.audience_member_tags.create(audience_id, email, body: body)`
+# Get member
+MailchimpAPI.audience_members.show(audience_id, 'user@example.com')
 
-### Audience Segments
+# Update member
+MailchimpAPI.audience_members.update(audience_id, 'user@example.com', body: {
+  status: 'unsubscribed'
+})
 
-- List `MailchimpAPI.audience_segments.list(list_id)`
-- Create `MailchimpAPI.audience_segments.create(list_id, body: body)`
-- Show `MailchimpAPI.audience_segments.show(list_id, segment_id)`
-- Update `MailchimpAPI.audience_segments.update(list_id, segment_id, body: body)`
-- Delete `MailchimpAPI.audience_segments.delete(list_id, segment_id)`
-- Batch Add/Remove Members `MailchimpAPI.audience_segments.batch_add_or_remove_members(list_id, segment_id, body: body)`
+# Add or update member
+MailchimpAPI.audience_members.add_or_update(audience_id, 'user@example.com', body: {
+  status: 'subscribed'
+})
 
-### Audience Segment Members
+# Archive member
+MailchimpAPI.audience_members.delete(audience_id, 'user@example.com')
+```
 
-- List `MailchimpAPI.audience_segment_members.list(list_id, segment_id)`
-- Create `MailchimpAPI.audience_segment_members.create(list_id, segment_id, body: body)`
-- Delete `MailchimpAPI.audience_segment_members.delete(list_id, segment_id, email)`
+### Pagination
 
-### Audience Interest Categories
+All resources support pagination through the `each` method:
 
-- List `MailchimpAPI.audience_interest_categories.get(audience_id)`
-- Create `MailchimpAPI.audience_interest_categories.create(audience_id, body: body)`
-- Show `MailchimpAPI.audience_interest_categories.show(audience_id, webhook_id)`
-- Update `MailchimpAPI.audience_interest_categories.update(audience_id, webhook_id, body: body)`
-- Delete `MailchimpAPI.audience_interest_categories.delete(audience_id, webhook_id)`
+```ruby
+# Iterate through all members
+MailchimpAPI.audience_members.each(audience_id) do |member|
+  puts member['email_address']
+end
 
-### Audience Interests
-
-- List `MailchimpAPI.audience_interests.get(audience_id)`
-- Create `MailchimpAPI.audience_interests.create(audience_id, body: body)`
-- Show `MailchimpAPI.audience_interests.show(audience_id, webhook_id)`
-- Update `MailchimpAPI.audience_interests.update(audience_id, webhook_id, body: body)`
-- Delete `MailchimpAPI.audience_interests.delete(audience_id, webhook_id)`
-
-### Audience Webhooks
-
-- List `MailchimpAPI.audience_webhooks.get(audience_id)`
-- Create `MailchimpAPI.audience_webhooks.create(audience_id, body: body)`
-- Show `MailchimpAPI.audience_webhooks.show(audience_id, webhook_id)`
-- Update `MailchimpAPI.audience_webhooks.update(audience_id, webhook_id, body: body)`
-- Delete `MailchimpAPI.audience_webhooks.delete(audience_id, webhook_id)`
+# Configure page size
+MailchimpAPI.audience_members.each(audience_id, query: { count: 100 }) do |member|
+  puts member['email_address']
+end
+```
 
 ## Development
 
+After checking out the repo, run:
+
 ```bash
-  rubocop
-  rspec
-  mdl README.md CHANGELOG.md RELEASE.md
+bundle install
+```
+
+To run tests:
+
+```bash
+bundle exec rspec
+```
+
+To run linters:
+
+```bash
+bundle exec rubocop
+bundle exec mdl README.md CHANGELOG.md RELEASE.md
 ```
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at <https://github.com/aglushkov/mailchimp-rest-api>.
+Bug reports and pull requests are welcome on GitHub at [https://github.com/andreyruby/mailchimp-rest-api](https://github.com/andreyruby/mailchimp-rest-api).
 
 ## License
 
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
-
-[pagination]: #pagination
