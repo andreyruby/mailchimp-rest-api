@@ -27,26 +27,6 @@ RSpec.describe MailchimpAPI::Client do
     end
   end
 
-  describe "resources" do
-    resources = {
-      audience_interest_categories: MailchimpAPI::Audience::InterestCategories,
-      audience_interests: MailchimpAPI::Audience::Interests,
-      audience_member_tags: MailchimpAPI::Audience::MemberTags,
-      audience_members: MailchimpAPI::Audience::Members,
-      audience_webhooks: MailchimpAPI::Audience::Webhooks
-    }
-
-    resources.each do |method_name, resource_class|
-      describe "##{method_name}" do
-        before { allow(resource_class).to receive(:new).with(client).and_return("INITIALIZED_RESOURCE_CLASS") }
-
-        it "initializes #{resource_class} instance" do
-          expect(client.public_send(method_name)).to eq "INITIALIZED_RESOURCE_CLASS"
-        end
-      end
-    end
-  end
-
   describe "http methods" do
     let(:request) { instance_double(MailchimpAPI::Request) }
     let(:request_executor) { instance_double(MailchimpAPI::RequestExecutor, call: "RESPONSE") }

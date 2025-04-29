@@ -5,6 +5,7 @@ module MailchimpAPI
     class Members < Resource
       module APIs
         include Pagination::ListEachItemHelper
+        include MailchimpAPI::Audience::Utils
 
         def list(list_id, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/members"
@@ -46,8 +47,6 @@ module MailchimpAPI
         end
       end
 
-      include MailchimpAPI::Audience::Utils
-      extend MailchimpAPI::Audience::Utils
       include APIs
       extend APIs
     end
