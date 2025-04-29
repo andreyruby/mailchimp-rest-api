@@ -4,6 +4,8 @@ module MailchimpAPI
   module Audience
     class Members < Resource
       module APIs
+        include Pagination::ListEachItemHelper
+
         def list(list_id, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/members"
           client.get(path, query: query, body: body, headers: headers)
@@ -37,6 +39,10 @@ module MailchimpAPI
         def delete_permanent(list_id, email, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/actions/delete-permanent"
           client.post(path, query: query, body: body, headers: headers)
+        end
+
+        def each(list_id, query: nil, body: nil, headers: nil, &block)
+          list_each_item(:members, list_id, query: query, body: body, headers: headers, &block)
         end
       end
 

@@ -30,4 +30,8 @@ RSpec.describe MailchimpAPI::Audience::InterestCategories do
     http_method: :delete,
     path: "/lists/%<list_id>s/interest-categories/%<interest_category_id>s",
     path_args: {list_id: "123", interest_category_id: "456"}
+
+  it_behaves_like "each_endpoint",
+    collection_name: :categories,
+    path_args: {list_id: "123"}
 end

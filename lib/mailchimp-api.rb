@@ -49,6 +49,8 @@ module MailchimpAPI
   end
 end
 
+require_relative "mailchimp-api/pagination/list_each_item_helper"
+require_relative "mailchimp-api/pagination/prepare_query_params"
 require_relative "mailchimp-api/resource"
 require_relative "mailchimp-api/resources/audience/utils/subscriber_hash"
 require_relative "mailchimp-api/resources/audience/interest_categories"
@@ -59,7 +61,6 @@ require_relative "mailchimp-api/resources/audience/webhooks"
 require_relative "mailchimp-api/batch_request"
 require_relative "mailchimp-api/client/api_methods"
 require_relative "mailchimp-api/client/batch_methods"
-require_relative "mailchimp-api/client/pagination_methods"
 require_relative "mailchimp-api/client"
 require_relative "mailchimp-api/config"
 require_relative "mailchimp-api/error"

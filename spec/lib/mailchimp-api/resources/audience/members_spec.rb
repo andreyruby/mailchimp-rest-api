@@ -42,4 +42,8 @@ RSpec.describe MailchimpAPI::Audience::Members do
     http_method: :post,
     path: "/lists/%<list_id>s/members/%<subscriber_hash>s/actions/delete-permanent",
     path_args: {list_id: "123", email: "jane@example.com"}
+
+  it_behaves_like "each_endpoint",
+    collection_name: :members,
+    path_args: {list_id: "123"}
 end

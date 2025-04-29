@@ -149,25 +149,19 @@ client = MailchimpAPI::Client.new(
 
 ## Pagination
 
-We have two specific methods:
-
-- `MailchimpAPI#each_page(response)` - iterates over current and each next page
-  response
-- `MailchimpAPI#each_page_item(response, items: :members)` - iterates over
-  each item (each member in this case)
-
-Example:
+All REST resources have `#each` method. Example:
 
 ```ruby
-first_page = MailchimpAPI.audience_members.list(list_id, query: { count: 100 }
+MailchimpAPI.audience_members.each(list_id) { |member| ... }
+MailchimpAPI.audience_member_tags.each(list_id, member_id) { |tag| ... }
+```
 
-MailchimpAPI.each_page(first_page) do |response|
-  puts response.body
-end
+`Each` method accepts `query`, `body` and `headers` as any other API.
+By default it requests 1000 items on each page, but it is configurable through
+`query` parameter. Example:
 
-MailchimpAPI.each_page_item(first_page, items: :members) do |item|
-  puts item[:email_address]
-end
+```ruby
+MailchimpAPI.audience_members.each(list_id, query: { count: 100 }) { |member| ... }
 ```
 
 ## Request

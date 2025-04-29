@@ -7,6 +7,7 @@ WebMock.disable_net_connect!
 
 require "mailchimp-rest-api"
 require "support/shared_examples/endpoint"
+require "support/shared_examples/each_endpoint"
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure
