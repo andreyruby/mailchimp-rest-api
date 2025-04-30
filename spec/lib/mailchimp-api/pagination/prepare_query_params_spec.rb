@@ -66,6 +66,12 @@ RSpec.describe MailchimpAPI::Pagination::PrepareQueryParams do
 
         expect(result[:fields]).to eq "members,total_items,name"
       end
+
+      it "does not add items_field if items_field.subresource requested" do
+        result = described_class.call({fields: "members.id,total_items"}, items_field: items_field)
+
+        expect(result[:fields]).to eq "members.id,total_items"
+      end
     end
 
     context "when excluded_fields are provided" do
