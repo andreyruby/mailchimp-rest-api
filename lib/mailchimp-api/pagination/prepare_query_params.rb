@@ -17,8 +17,8 @@ module MailchimpAPI
           prepare_offset(query)
           prepare_count(query)
 
-          ensure_fields_included(query, items_field: items_field, total_field: "total_items")
-          ensure_fields_not_excluded(query, items_field: items_field, total_field: "total_items")
+          ensure_fields_included(query, items_field: items_field.to_s, total_field: "total_items")
+          ensure_fields_not_excluded(query, items_field: items_field.to_s, total_field: "total_items")
           query
         end
 
@@ -35,7 +35,14 @@ module MailchimpAPI
 
         def ensure_fields_included(query, items_field:, total_field:)
           fields = query[:fields] || ""
-          query[:fields] = (fields.split(",") + [items_field.to_s, total_field]).uniq.join(",")
+          fields_list = fields.split(",")
+
+          has_items_field = fields_list.any? { |field| field.start_with?("#{items_field}.") }
+          has_total_field = fields_list.include?(total_field)
+
+          fields_list.push(items_field) unless has_items_field
+          fields_list.push(total_field) unless has_total_field
+          query[:fields] = fields_list.uniq.join(",")
         end
 
         def ensure_fields_not_excluded(query, items_field:, total_field:)
