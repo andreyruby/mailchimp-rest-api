@@ -14,7 +14,7 @@ pip3 install codespell \
   && bundle update && bundle update --bundler \
   && BUNDLE_GEMFILE=gemfiles/2.4.22.gemfile bundle update \
   && BUNDLE_GEMFILE=gemfiles/2.5.23.gemfile bundle update \
-  && BUNDLE_GEMFILE=gemfiles/2.6.3.gemfile bundle update \
+  && BUNDLE_GEMFILE=gemfiles/2.6.8.gemfile bundle update \
   && bundle exec rspec \
   && bundle exec rubocop -A \
   && codespell --skip="./sig,./doc,./coverage"
@@ -28,7 +28,7 @@ pip3 install codespell \
 bundle update \
   && BUNDLE_GEMFILE=gemfiles/2.4.22.gemfile bundle update \
   && BUNDLE_GEMFILE=gemfiles/2.5.23.gemfile bundle update \
-  && BUNDLE_GEMFILE=gemfiles/2.6.3.gemfile bundle update \
+  && BUNDLE_GEMFILE=gemfiles/2.6.8.gemfile bundle update \
   && bundle exec rspec \
   && bundle exec rubocop -A \
   && codespell --skip="./sig,./doc,./coverage"
@@ -46,8 +46,8 @@ sed --null-data --in-place \
   gemfiles/2.5.23.gemfile.lock
 
 sed --null-data --in-place \
-  's/BUNDLED WITH\n   [0-9]\+\.[0-9]\+\.[0-9]\+/BUNDLED WITH\n   2.6.3/' \
-  gemfiles/2.6.3.gemfile.lock
+  's/BUNDLED WITH\n   [0-9]\+\.[0-9]\+\.[0-9]\+/BUNDLED WITH\n   2.6.8/' \
+  gemfiles/2.6.8.gemfile.lock
 ```
 
 1. Add CHANGELOG, README notices, test them:

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2025-04-29
+
+- Fix all fields were returned in `#each` request, even if not requested
+- Tests against jruby-10.0 and truffleruby-24.2.1
+
 ## [0.4.0] - 2025-04-29
 
 - Add YARD documentation
