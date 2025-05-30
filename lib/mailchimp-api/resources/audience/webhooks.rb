@@ -9,13 +9,13 @@ module MailchimpAPI
       module APIs
         include Pagination::ListEachItemHelper
 
-        # List all webhooks for a specific list
+        # List webhooks for a specific list
         # @param list_id [String] The ID of the Mailchimp list
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing webhooks
-        # @example Get all webhooks for a list
+        # @return [Response] API response containing webhooks
+        # @example Get webhooks for a list
         #   webhooks.list('list123')
         def list(list_id, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/webhooks"
@@ -29,7 +29,7 @@ module MailchimpAPI
         # @option body [String] :url The URL for the webhook
         # @option body [Hash] :events Events to subscribe to
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing the created webhook
+        # @return [Response] API response containing the created webhook
         # @example Create a webhook for subscribe events
         #   webhooks.create('list123', body: {
         #     url: 'https://example.com/webhook',
@@ -46,7 +46,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing webhook details
+        # @return [Response] API response containing webhook details
         # @example Get details for a webhook
         #   webhooks.show('list123', 'webhook456')
         def show(list_id, webhook_id, query: nil, body: nil, headers: nil)
@@ -60,7 +60,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Boolean] True if successful
+        # @return [Response] API response
         # @example Delete a webhook
         #   webhooks.delete('list123', 'webhook456')
         def delete(list_id, webhook_id, query: nil, body: nil, headers: nil)
@@ -74,7 +74,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Updated webhook attributes
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing updated webhook
+        # @return [Response] API response containing updated webhook
         # @example Update webhook events
         #   webhooks.update('list123', 'webhook456', body: {
         #     events: { subscribe: true, unsubscribe: true }

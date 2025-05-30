@@ -9,13 +9,13 @@ module MailchimpAPI
       module APIs
         include Pagination::ListEachItemHelper
 
-        # List all interest categories for a specific list
+        # List interest categories for a specific list
         # @param list_id [String] The ID of the Mailchimp list
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing interest categories
-        # @example Get all interest categories for a list
+        # @return [Response] API response containing interest categories
+        # @example Get interest categories for a list
         #   interest_categories.list('list123')
         def list(list_id, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/interest-categories"
@@ -29,7 +29,7 @@ module MailchimpAPI
         # @option body [String] :title The title of the interest category
         # @option body [String] :type The type of interest category (checkboxes, dropdown, radio, hidden)
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing the created interest category
+        # @return [Response] API response containing the created interest category
         # @example Create a checkbox interest category
         #   interest_categories.create('list123', body: {
         #     title: 'Favorite Products',
@@ -46,7 +46,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing interest category details
+        # @return [Response] API response containing interest category details
         # @example Get details for an interest category
         #   interest_categories.show('list123', 'category456')
         def show(list_id, interest_category_id, query: nil, body: nil, headers: nil)
@@ -60,7 +60,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Boolean] True if successful
+        # @return [Response] API response
         # @example Delete an interest category
         #   interest_categories.delete('list123', 'category456')
         def delete(list_id, interest_category_id, query: nil, body: nil, headers: nil)
@@ -74,7 +74,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Updated interest category attributes
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing updated interest category
+        # @return [Response] API response containing updated interest category
         # @example Update an interest category title
         #   interest_categories.update('list123', 'category456', body: {
         #     title: 'Updated Category Name'

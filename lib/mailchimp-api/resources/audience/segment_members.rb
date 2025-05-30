@@ -10,14 +10,14 @@ module MailchimpAPI
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
-        # List all members in a specific segment
+        # List members in a specific segment
         # @param list_id [String] The ID of the Mailchimp list
         # @param segment_id [String] The ID of the segment
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing segment members
-        # @example Get all members in a segment
+        # @return [Response] API response containing segment members
+        # @example Get members in a segment
         #   segment_members.list('list123', 'segment456')
         def list(list_id, segment_id, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/segments/#{segment_id}/members"
@@ -30,7 +30,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Member details
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing the added member
+        # @return [Response] API response containing the added member
         # @example Add a member to a segment
         #   segment_members.create('list123', 'segment456', body: {
         #     email_address: 'new@example.com'
@@ -47,7 +47,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Boolean] True if successful
+        # @return [Response] API response
         # @example Remove a member from a segment
         #   segment_members.delete('list123', 'segment456', 'user@example.com')
         def delete(list_id, segment_id, email, query: nil, body: nil, headers: nil)

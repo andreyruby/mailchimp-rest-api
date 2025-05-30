@@ -169,6 +169,16 @@ Most resources support this APIs:
 - `delete` - Delete item
 - `each` - Iterate through items
 
+### MailchimpAPI.audiences
+
+- `list` - List audiences (lists)
+- `create(list_id, body: {})` - Add audience
+- `show(list_id)` - Show audience
+- `update(list_id, body: {})` - Update audience
+- `delete(list_id)` - Delete audience
+- `each(list_id)` - Iterate audiences
+- `batch_update_members(list_id, body: {})` - Batch update audience members
+
 ### MailchimpAPI.audience_members
 
 - `list(list_id)` - List members
@@ -185,6 +195,15 @@ Most resources support this APIs:
 - `list(list_id, email)` - List tags
 - `create(list_id, email, body: { tags: [{name: 'x'}] })` - Add tags
 - `each(list_id, email)` - Iterate tags
+
+### MailchimpAPI.audience_merge_fields
+
+- `list(list_id)` - List merge fields
+- `create(list_id, body: { name: 'x' })` - Create merge field
+- `show(list_id, field_id)` - Get merge field
+- `update(list_id, field_id, body: { name: 'x' })` - Update merge field
+- `delete(list_id, field_id)` - Delete merge field
+- `each(list_id)` - Iterate merge fields
 
 ### MailchimpAPI.audience_segments
 
@@ -228,7 +247,30 @@ Most resources support this APIs:
 - `show(list_id, webhook_id)` - Get webhook
 - `update(list_id, webhook_id, body: { events: {} })` - Update webhook
 - `delete(list_id, webhook_id)` - Delete webhook
-- `each(list_id)` - Iterate webhooks
+- `each(list_id)` - Iterate webh
+
+### MailchimpAPI.campaigns
+
+- `list` - List campaigns
+- `create(body: {})` - Create campaign
+- `show(campaign_id)` - Get campaign
+- `update(campaign_id, body: {})` - Update campaign
+- `delete(campaign_id)` - Delete campaign
+- `each` - Iterate campaigns
+
+### MailchimpAPI.campaign_content
+
+- `show(campaign_id)` - Shows campaign content
+- `update(campaign_id, body: {})` - Updates HTML and text campaign content
+
+### MailchimpAPI.campaign_folders
+
+- `list` - List campaign folders
+- `create(body: {})` - Create campaign folder
+- `show(folder_id)` - Get campaign folder
+- `update(folder_id, body: {})` - Update campaign folder
+- `delete(folder_id)` - Delete campaign folder
+- `each` - Iterate campaign folders
 
 ### Pagination
 

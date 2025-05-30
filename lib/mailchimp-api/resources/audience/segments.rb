@@ -9,13 +9,13 @@ module MailchimpAPI
       module APIs
         include Pagination::ListEachItemHelper
 
-        # List all segments for a specific list
+        # List segments for a specific list
         # @param list_id [String] The ID of the Mailchimp list
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing segments
-        # @example Get all segments for a list
+        # @return [Response] API response containing segments
+        # @example Get segments for a list
         #   segments.list('list123')
         def list(list_id, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/segments"
@@ -29,7 +29,7 @@ module MailchimpAPI
         # @option body [String] :name The name of the segment
         # @option body [Array<Hash>] :conditions Segment conditions
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing the created segment
+        # @return [Response] API response containing the created segment
         # @example Create a static segment
         #   segments.create('list123', body: {
         #     name: 'Premium Customers',
@@ -46,7 +46,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing segment details
+        # @return [Response] API response containing segment details
         # @example Get details for a segment
         #   segments.show('list123', 'segment456')
         def show(list_id, segment_id, query: nil, body: nil, headers: nil)
@@ -60,7 +60,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Updated segment attributes
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing updated segment
+        # @return [Response] API response containing updated segment
         # @example Update a segment name
         #   segments.update('list123', 'segment456', body: {
         #     name: 'Updated Segment Name'
@@ -76,7 +76,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Boolean] True if successful
+        # @return [Response] API response
         # @example Delete a segment
         #   segments.delete('list123', 'segment456')
         def delete(list_id, segment_id, query: nil, body: nil, headers: nil)
@@ -92,7 +92,7 @@ module MailchimpAPI
         # @option body [Array<String>] :members_to_add Array of emails to add
         # @option body [Array<String>] :members_to_remove Array of emails to remove
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing update status
+        # @return [Response] API response containing update status
         # @example Add and remove members from a segment
         #   segments.batch_add_or_remove_members('list123', 'segment456', body: {
         #     members_to_add: ['new@example.com'],
