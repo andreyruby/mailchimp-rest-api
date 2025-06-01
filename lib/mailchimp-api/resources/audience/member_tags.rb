@@ -10,14 +10,14 @@ module MailchimpAPI
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
-        # List all tags for a specific member
+        # List tags for a specific member
         # @param list_id [String] The ID of the Mailchimp list
         # @param email [String] The member's email address
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing member tags
-        # @example Get all tags for a member
+        # @return [Response] API response containing member tags
+        # @example Get tags for a member
         #   member_tags.list('list123', 'user@example.com')
         def list(list_id, email, query: nil, body: nil, headers: nil)
           path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
@@ -31,7 +31,7 @@ module MailchimpAPI
         # @param body [Hash] Tags to add/update
         # @option body [Array<Hash>] :tags Array of tag objects
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing update status
+        # @return [Response] API response containing update status
         # @example Add tags to a member
         #   member_tags.create('list123', 'user@example.com', body: {
         #     tags: [

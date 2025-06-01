@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- add audiences APIs
+- add audience merge-fields APIs
+- add campaigns APIs
+- add campaign-folders APIs
+- add campaign-content APIs
+
 ## [0.4.1] - 2025-04-29
 
 - Fix all fields were returned in `#each` request, even if not requested

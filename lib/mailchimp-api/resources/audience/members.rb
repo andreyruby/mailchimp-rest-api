@@ -11,14 +11,14 @@ module MailchimpAPI
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
-        # List all members in a specific list
+        # List members in a specific list
         # @param list_id [String] The ID of the Mailchimp list
         # @param query [Hash] Optional query parameters
         # @option query [Integer] :count Number of records to return (default: 10)
         # @option query [Integer] :offset Number of records to skip (default: 0)
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing list members
+        # @return [Response] API response containing list members
         # @example Get first 10 members of a list
         #   members.list('list123')
         # @example Get members 11-20
@@ -36,7 +36,7 @@ module MailchimpAPI
         # @option body [String] :status Subscription status (subscribed, unsubscribed, etc.)
         # @option body [Hash] :merge_fields Merge fields like FNAME, LNAME
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing the created member
+        # @return [Response] API response containing the created member
         # @example Add a new subscriber
         #   members.create('list123', body: {
         #     email_address: 'new@example.com',
@@ -54,7 +54,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing member details
+        # @return [Response] API response containing member details
         # @example Get member details
         #   members.show('list123', 'user@example.com')
         def show(list_id, email, query: nil, body: nil, headers: nil)
@@ -68,7 +68,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Boolean] True if successful
+        # @return [Response] API response
         # @example Archive a member
         #   members.archive('list123', 'user@example.com')
         def archive(list_id, email, query: nil, body: nil, headers: nil)
@@ -82,7 +82,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Updated member attributes
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing updated member
+        # @return [Response] API response containing updated member
         # @example Update member status
         #   members.update('list123', 'user@example.com', body: {
         #     status: 'unsubscribed'
@@ -98,7 +98,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Member attributes
         # @param headers [Hash] Optional request headers
-        # @return [Hash] API response containing the member
+        # @return [Response] API response containing the member
         # @example Add or update a member
         #   members.add_or_update('list123', 'user@example.com', body: {
         #     status: 'subscribed',
@@ -115,7 +115,7 @@ module MailchimpAPI
         # @param query [Hash] Optional query parameters
         # @param body [Hash] Optional request body
         # @param headers [Hash] Optional request headers
-        # @return [Boolean] True if successful
+        # @return [Response] API response
         # @example Permanently delete a member
         #   members.delete_permanent('list123', 'user@example.com')
         def delete_permanent(list_id, email, query: nil, body: nil, headers: nil)

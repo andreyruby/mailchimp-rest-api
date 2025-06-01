@@ -96,50 +96,85 @@ module MailchimpAPI
     # Builds audience interest categories API resource
     # @return [Audience::InterestCategories]
     #   the interest categories APIs collection
-    # @see Audience::InterestCategories#audience_interest_categories
+    # @see Client#audience_interest_categories
     def_delegators :@client, :audience_interest_categories
 
     # @!method audience_interests
     # Builds audience interests API resource
     # @return [Audience::Interests]
     #   the interests APIs collection
-    # @see Audience::Interests#audience_interests
+    # @see Client#audience_interests
     def_delegators :@client, :audience_interests
 
     # @!method audience_member_tags
     # Builds audience member tags API resource
     # @return [Audience::MemberTags]
     #   the member tags APIs collection
-    # @see Audience::MemberTags#audience_member_tags
+    # @see Client#audience_member_tags
     def_delegators :@client, :audience_member_tags
 
     # @!method audience_members
     # Builds audience members API resource
     # @return [Audience::Members]
     #   the members APIs collection
-    # @see Audience::Members#audience_members
+    # @see Client#audience_members
     def_delegators :@client, :audience_members
+
+    # @!method audience_merge_fields
+    # Builds audience merge_fields API resource
+    # @return [Audience::MergeFields]
+    #   the merge_fields APIs collection
+    # @see Client#audience_merge_fields
+    def_delegators :@client, :audience_merge_fields
 
     # @!method audience_segment_members
     # Builds audience segment members API resource
     # @return [Audience::SegmentMembers]
     #   the segment members APIs collection
-    # @see Audience::SegmentMembers#audience_segment_members
+    # @see Client#audience_segment_members
     def_delegators :@client, :audience_segment_members
 
     # @!method audience_segments
     # Builds audience segments API resource
     # @return [Audience::Segments]
     #   the segments APIs collection
-    # @see Audience::Segments#audience_segments
+    # @see Client#audience_segments
     def_delegators :@client, :audience_segments
 
     # @!method audience_webhooks
     # Builds audience webhooks API resource
     # @return [Audience::Webhooks]
     #   the webhooks APIs collection
-    # @see Audience::Webhooks#audience_webhooks
+    # @see Client#audience_webhooks
     def_delegators :@client, :audience_webhooks
+
+    # @!method audiences
+    # Builds audiences API resource
+    # @return [Audiences]
+    #   the audiences APIs collection
+    # @see Client#audiences
+    def_delegators :@client, :audiences
+
+    # @!method campaign_content
+    # Builds campaign_content API resource
+    # @return [CampaignFolders]
+    #   the campaign_content APIs collection
+    # @see Client#campaign_content
+    def_delegators :@client, :campaign_content
+
+    # @!method campaign_folders
+    # Builds campaign_folders API resource
+    # @return [CampaignFolders]
+    #   the campaign_folders APIs collection
+    # @see Client#campaign_folders
+    def_delegators :@client, :campaign_folders
+
+    # @!method campaigns
+    # Builds campaigns API resource
+    # @return [Campaigns]
+    #   the campaigns APIs collection
+    # @see Client#campaigns
+    def_delegators :@client, :campaigns
 
     # @!endgroup
 
@@ -164,9 +199,14 @@ require_relative "mailchimp-api/resources/audience/interest_categories"
 require_relative "mailchimp-api/resources/audience/interests"
 require_relative "mailchimp-api/resources/audience/member_tags"
 require_relative "mailchimp-api/resources/audience/members"
+require_relative "mailchimp-api/resources/audience/merge_fields"
 require_relative "mailchimp-api/resources/audience/webhooks"
 require_relative "mailchimp-api/resources/audience/segments"
 require_relative "mailchimp-api/resources/audience/segment_members"
+require_relative "mailchimp-api/resources/audiences"
+require_relative "mailchimp-api/resources/campaign/content"
+require_relative "mailchimp-api/resources/campaign_folders"
+require_relative "mailchimp-api/resources/campaigns"
 require_relative "mailchimp-api/batch_request"
 require_relative "mailchimp-api/client/api_methods"
 require_relative "mailchimp-api/client/batch_methods"

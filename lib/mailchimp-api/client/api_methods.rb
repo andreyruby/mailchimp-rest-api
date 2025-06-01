@@ -36,6 +36,14 @@ module MailchimpAPI
         Audience::Members.new(self)
       end
 
+      # Returns a new instance of Audience::MergeFields
+      # @return [Audience::MergeFields] Merge Fields resource
+      # @example
+      #   client.audience_merge_fields # => #<MailchimpAPI::Audience::MergeFields>
+      def audience_merge_fields
+        Audience::MergeFields.new(self)
+      end
+
       # Returns a new instance of Audience::Segments
       # @return [Audience::Segments] Segments resource
       # @example
@@ -58,6 +66,38 @@ module MailchimpAPI
       #   client.audience_webhooks # => #<MailchimpAPI::Audience::Webhooks>
       def audience_webhooks
         Audience::Webhooks.new(self)
+      end
+
+      # Returns a new instance of Audiences
+      # @return [Audiences] Audiences resource
+      # @example
+      #   client.audiences # => #<MailchimpAPI::Audiences>
+      def audiences
+        Audiences.new(self)
+      end
+
+      # Returns a new instance of Campaign::Content
+      # @return [Campaign::Content] Campaign::Content resource
+      # @example
+      #   client.campaign_content # => #<MailchimpAPI::Campaign::Content>
+      def campaign_content
+        Campaign::Content.new(self)
+      end
+
+      # Returns a new instance of CampaignFolders
+      # @return [CampaignFolders] CampaignFolders resource
+      # @example
+      #   client.campaign_folders # => #<MailchimpAPI::CampaignFolders>
+      def campaign_folders
+        CampaignFolders.new(self)
+      end
+
+      # Returns a new instance of Campaigns
+      # @return [Campaigns] Campaigns resource
+      # @example
+      #   client.campaigns # => #<MailchimpAPI::Campaigns>
+      def campaigns
+        Campaigns.new(self)
       end
     end
   end
