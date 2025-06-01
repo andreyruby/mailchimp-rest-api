@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2025-06-01
+
 - add audiences APIs
 - add audience merge-fields APIs
 - add campaigns APIs
