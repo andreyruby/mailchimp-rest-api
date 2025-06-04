@@ -2,7 +2,9 @@
 
 ## [Unreleased]
 
-- Fix audience merge-fields API path
+## [0.5.1] - 2025-06-04
+
+- Fix audience merge-fields API path (#15)
 
 ## [0.5.0] - 2025-06-01
 
