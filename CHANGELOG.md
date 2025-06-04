@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fix audience merge-fields API path
+
 ## [0.5.0] - 2025-06-01
 
 - add audiences APIs
