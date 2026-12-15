@@ -16,25 +16,17 @@ jobs:
       matrix:
         include:
           - ruby: "head"
-            gemfile: "gemfiles/2.6.8.gemfile"
+            gemfile: "gemfiles/4.1.2.gemfile"
+          - ruby: "4.0"
+            gemfile: "gemfiles/4.1.2.gemfile"
           - ruby: "3.4"
-            gemfile: "gemfiles/2.6.8.gemfile"
+            gemfile: "gemfiles/4.1.2.gemfile"
           - ruby: "3.3"
-            gemfile: "gemfiles/2.5.23.gemfile"
-          - ruby: "3.2"
-            gemfile: "gemfiles/2.5.23.gemfile"
-          - ruby: "3.1"
-            gemfile: "gemfiles/2.5.23.gemfile"
-          - ruby: "3.0"
-            gemfile: "gemfiles/2.5.23.gemfile"
-          - ruby: "2.7"
-            gemfile: "gemfiles/2.4.22.gemfile"
-          - ruby: "2.6"
-            gemfile: "gemfiles/2.4.22.gemfile"
+            gemfile: "gemfiles/4.1.2.gemfile"
           - ruby: "jruby-10.0"
-            gemfile: "gemfiles/2.6.8.gemfile"
+            gemfile: "gemfiles/4.1.2.gemfile"
           - ruby: "truffleruby-24.2.1"
-            gemfile: "gemfiles/2.6.8.gemfile"
+            gemfile: "gemfiles/4.1.2.gemfile"
 
     env:
       BUNDLE_GEMFILE: ${{ matrix.gemfile }}

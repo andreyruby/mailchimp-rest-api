@@ -134,4 +134,4 @@ DEPENDENCIES
   webmock (~> 3.23)
 
 BUNDLED WITH
-   2.6.8
+  4.1.2
