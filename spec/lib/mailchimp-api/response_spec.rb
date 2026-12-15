@@ -81,6 +81,23 @@ RSpec.describe MailchimpAPI::Response do
       )
     end
 
+    context "without content-length header" do
+      let(:each_header) { {"content-encoding" => "gzip", "transfer-encoding" => "chunked"}.each }
+
+      it "does not add content-length" do
+        expect(response.http_headers).to eq("transfer-encoding" => "chunked")
+      end
+    end
+
+    context "when body is empty" do
+      let(:response_body) { "" }
+
+      it "returns original body and headers" do
+        expect(response.http_body).to equal response_body
+        expect(response.http_headers).to include("content-encoding" => "gzip")
+      end
+    end
+
     context "when body is not valid gzip" do
       let(:response_body) { "not gzip" }
 

@@ -26,10 +26,13 @@ class RawHTTPServer
   # Serves a single request in a background thread, yields, then shuts down
   def serve
     thread = Thread.new { handle(@server.accept) }
-    yield self
-  ensure
-    thread&.join(5)
-    @server.close
+
+    begin
+      yield self
+    ensure
+      thread.join(5)
+      @server.close
+    end
   end
 
   private
@@ -48,8 +51,7 @@ class RawHTTPServer
       @request_headers[name.downcase] = value.strip
     end
 
-    length = @request_headers["content-length"].to_i
-    socket.read(length) if length.positive?
+    socket.read(@request_headers["content-length"].to_i)
   end
 
   def build_response(status, headers, body)
