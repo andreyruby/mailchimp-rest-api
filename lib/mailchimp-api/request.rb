@@ -98,7 +98,11 @@ module MailchimpAPI
 
     # @api private
     def build_http_request(http_method, uri:, body:, headers:)
-      http_request = http_method.new(uri, "accept-encoding" => nil, "content-type" => "application/json")
+      # No "accept-encoding" here: setting it disables Net::HTTP's transparent
+      # gzip/deflate decoding, and Mailchimp gzips error bodies regardless of
+      # the requested encoding. A caller's own accept-encoding header (applied
+      # below) also disables it; Response#http_body then gunzips the body.
+      http_request = http_method.new(uri, "content-type" => "application/json")
 
       headers.each { |key, value| http_request[key] = value }
       http_request.body = body

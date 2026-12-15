@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "zlib"
+
 RSpec.describe MailchimpAPI::RequestExecutor do
   subject(:execute) { executer.call }
 
@@ -100,6 +102,97 @@ RSpec.describe MailchimpAPI::RequestExecutor do
           expect { execute }.to raise_error error_class
           expect(a_request(:get, uri)).to have_been_made.times(1)
         end
+      end
+    end
+  end
+
+  context "with gzip-compressed response body (real Net::HTTP)" do
+    let(:server) do
+      RawHTTPServer.new(
+        status: response_status,
+        headers: {"content-type" => response_content_type, "content-encoding" => "gzip"},
+        body: Zlib.gzip(response_json)
+      )
+    end
+
+    let(:request) do
+      MailchimpAPI::Request.new(
+        Net::HTTP::Patch,
+        url: server.url,
+        path: "/lists/list_id/members/member_hash",
+        body: {status: "subscribed"},
+        headers: request_headers
+      )
+    end
+
+    let(:request_headers) { nil }
+    let(:http_opts) { {use_ssl: false} }
+
+    around do |example|
+      WebMock.disable_net_connect!(allow_localhost: true)
+      example.run
+    ensure
+      WebMock.disable_net_connect!
+    end
+
+    context "with 400 problem+json error" do
+      let(:response_status) { "400 Bad Request" }
+      let(:response_content_type) { "application/problem+json; charset=utf-8" }
+      let(:response_json) do
+        JSON.dump(
+          type: "https://mailchimp.com/developer/marketing/docs/errors/",
+          title: "Member In Compliance State",
+          status: 400,
+          detail: "The contact is in a compliance state and can't be resubscribed.",
+          instance: "2f7a3c1e-0000-4000-8000-000000000000"
+        )
+      end
+
+      it "decompresses the body and builds the error from it" do
+        error = nil
+        server.serve do
+          execute
+        rescue MailchimpAPI::Errors::BadRequest => e
+          error = e
+        end
+
+        expect(error.error_title).to eq "Member In Compliance State"
+        expect(error.error_detail).to eq "The contact is in a compliance state and can't be resubscribed."
+        expect(error.error_status).to eq 400
+        expect(error.error_instance).to eq "2f7a3c1e-0000-4000-8000-000000000000"
+        expect(error.message).to eq "400 Bad Request\n  #{response_json}"
+        expect(server.request_headers["accept-encoding"]).to include "gzip"
+      end
+
+      context "when caller sets its own accept-encoding header" do
+        let(:request_headers) { {"Accept-Encoding" => "identity"} }
+
+        it "sends the caller's header and still decompresses the body" do
+          error = nil
+          server.serve do
+            execute
+          rescue MailchimpAPI::Errors::BadRequest => e
+            error = e
+          end
+
+          expect(server.request_headers["accept-encoding"]).to eq "identity"
+          expect(error.error_title).to eq "Member In Compliance State"
+          expect(error.error_detail).to eq "The contact is in a compliance state and can't be resubscribed."
+        end
+      end
+    end
+
+    context "with successful json response" do
+      let(:response_status) { "200 OK" }
+      let(:response_content_type) { "application/json; charset=utf-8" }
+      let(:response_json) { JSON.dump(id: "member_hash", status: "subscribed") }
+
+      it "decompresses and parses the body" do
+        response = server.serve { execute }
+
+        expect(response.body).to eq(id: "member_hash", status: "subscribed")
+        expect(response.http_body).to eq response_json
+        expect(response.http_headers).not_to have_key "content-encoding"
       end
     end
   end
