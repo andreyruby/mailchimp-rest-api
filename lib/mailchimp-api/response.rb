@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require "zlib"
 
 module MailchimpAPI
   # Response class for handling Mailchimp API responses
@@ -49,18 +50,29 @@ module MailchimpAPI
       @http_status ||= http_response.code.to_i
     end
 
-    # @return [Hash] HTTP headers as Hash
+    # @return [Hash] HTTP headers as Hash. When the body was gzip-decompressed
+    #   by {#http_body}, "content-encoding" is removed and "content-length"
+    #   matches the decompressed body, as Net::HTTP does for bodies it decodes.
     # @example
     #   response.http_headers # => { "content-type" => "application/json" }
     def http_headers
-      @http_headers ||= http_response.each_header.to_h
+      @http_headers ||= begin
+        headers = http_response.each_header.to_h
+
+        if gunzipped_http_body
+          headers.delete("content-encoding")
+          headers["content-length"] = gunzipped_http_body.bytesize.to_s if headers.key?("content-length")
+        end
+
+        headers
+      end
     end
 
-    # @return [String] Original http body
+    # @return [String] Original http body, decompressed if it is still gzip-encoded
     # @example
     #   response.http_body # => '{"id":"123","name":"Example List"}'
     def http_body
-      @http_body ||= http_response.body
+      @http_body ||= gunzipped_http_body || http_response.body
     end
 
     # Takes specific key from body, returns nil if key not present in parsed body
@@ -115,6 +127,29 @@ module MailchimpAPI
     end
 
     private
+
+    # Net::HTTP decompresses gzip bodies itself unless the request has its own
+    # accept-encoding header; Mailchimp gzips error bodies even when asked for
+    # "identity". So a body still marked as gzip is decompressed here.
+    # @api private
+    def gunzipped_http_body
+      return @gunzipped_http_body if defined?(@gunzipped_http_body)
+
+      @gunzipped_http_body = gzip_encoded? ? gunzip(http_response.body) : nil
+    end
+
+    # @api private
+    def gzip_encoded?
+      encoding = http_response["content-encoding"]
+      !encoding.nil? && %w[gzip x-gzip].include?(encoding.strip.downcase)
+    end
+
+    # @api private
+    def gunzip(body)
+      Zlib.gunzip(body) if body.is_a?(String) && !body.empty?
+    rescue Zlib::Error
+      nil
+    end
 
     # @api private
     def json_response?

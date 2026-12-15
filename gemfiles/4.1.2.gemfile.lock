@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    mailchimp-rest-api (0.5.1)
+    mailchimp-rest-api (0.6.0)
 
 GEM
   remote: https://rubygems.org/
@@ -110,7 +110,7 @@ GEM
     tomlrb (2.0.3)
     unicode-display_width (3.1.4)
       unicode-emoji (~> 4.0, >= 4.0.4)
-    unicode-emoji (4.0.4)
+    unicode-emoji (4.3.0)
     webmock (3.25.1)
       addressable (>= 2.8.0)
       crack (>= 0.3.2)
@@ -134,4 +134,4 @@ DEPENDENCIES
   webmock (~> 3.23)
 
 BUNDLED WITH
-   2.6.8
+  4.1.2

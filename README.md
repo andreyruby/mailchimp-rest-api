@@ -5,7 +5,7 @@ with Mailchimp's REST API, featuring automatic retries, pagination support, and 
 
 ## Features
 
-- Supports Ruby versions: 2.6 through 3.3, head, jruby-9.4, truffleruby-24
+- Supports Ruby versions: 3.3 through 4.0, head, jruby-10.0, truffleruby-24
 - Zero dependencies
 - Configurable auto-retries
 - Built-in pagination support

@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    mailchimp-rest-api (0.5.1)
+    mailchimp-rest-api (0.6.0)
 
 GEM
   remote: https://rubygems.org/
@@ -172,4 +172,4 @@ DEPENDENCIES
   yard
 
 BUNDLED WITH
-   2.6.9
+  4.1.2

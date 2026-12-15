@@ -12,9 +12,7 @@ yard doc --no-cache --quiet && yard stats --list-undoc
 pip3 install codespell \
   && gem update --system \
   && bundle update && bundle update --bundler \
-  && BUNDLE_GEMFILE=gemfiles/2.4.22.gemfile bundle update \
-  && BUNDLE_GEMFILE=gemfiles/2.5.23.gemfile bundle update \
-  && BUNDLE_GEMFILE=gemfiles/2.6.8.gemfile bundle update \
+  && BUNDLE_GEMFILE=gemfiles/4.1.2.gemfile bundle update \
   && bundle exec rspec \
   && bundle exec rubocop -A \
   && codespell --skip="./sig,./doc,./coverage"
@@ -26,28 +24,18 @@ pip3 install codespell \
 
 ```console
 bundle update \
-  && BUNDLE_GEMFILE=gemfiles/2.4.22.gemfile bundle update \
-  && BUNDLE_GEMFILE=gemfiles/2.5.23.gemfile bundle update \
-  && BUNDLE_GEMFILE=gemfiles/2.6.8.gemfile bundle update \
+  && BUNDLE_GEMFILE=gemfiles/4.1.2.gemfile bundle update \
   && bundle exec rspec \
   && bundle exec rubocop -A \
   && codespell --skip="./sig,./doc,./coverage"
 ```
 
-1. Revert BUNDLED_WITH in gemfile.lock files
+1. Revert BUNDLED_WITH in gemfiles lock file (it is named after its Bundler version)
 
 ```console
 sed --null-data --in-place \
-  's/BUNDLED WITH\n   [0-9]\+\.[0-9]\+\.[0-9]\+/BUNDLED WITH\n   2.4.22/' \
-  gemfiles/2.4.22.gemfile.lock
-
-sed --null-data --in-place \
-  's/BUNDLED WITH\n   [0-9]\+\.[0-9]\+\.[0-9]\+/BUNDLED WITH\n   2.5.23/' \
-  gemfiles/2.5.23.gemfile.lock
-
-sed --null-data --in-place \
-  's/BUNDLED WITH\n   [0-9]\+\.[0-9]\+\.[0-9]\+/BUNDLED WITH\n   2.6.8/' \
-  gemfiles/2.6.8.gemfile.lock
+  's/BUNDLED WITH\n \+[0-9]\+\.[0-9]\+\.[0-9]\+/BUNDLED WITH\n  4.1.2/' \
+  gemfiles/4.1.2.gemfile.lock
 ```
 
 1. Add CHANGELOG, README notices, test them:
