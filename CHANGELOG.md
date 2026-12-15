@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-15
+
+- Fix reading gzip-compressed error responses. Mailchimp gzips error bodies
+  even without `Accept-Encoding`, so `error_title`, `error_detail` and other
+  error fields were lost. Requests now let Net::HTTP decompress responses, and
+  bodies still marked `content-encoding: gzip` are decompressed by the gem.
+
 ## [0.5.1] - 2025-06-04
 
 - Fix audience merge-fields API path (#15)
