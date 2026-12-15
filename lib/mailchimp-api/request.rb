@@ -28,7 +28,8 @@ module MailchimpAPI
     # @param path [String] API endpoint path
     # @param query [Hash] Optional query parameters
     # @param body [Hash] Optional request body
-    # @param headers [Hash] Optional request headers
+    # @param headers [Hash] Optional request headers. Setting "accept-encoding" turns off
+    #   Net::HTTP's automatic gzip/deflate decompression of the response body
     # @example
     #   request = MailchimpAPI::Request.new(
     #     Net::HTTP::Get,
@@ -98,7 +99,11 @@ module MailchimpAPI
 
     # @api private
     def build_http_request(http_method, uri:, body:, headers:)
-      http_request = http_method.new(uri, "accept-encoding" => nil, "content-type" => "application/json")
+      # No "accept-encoding" here: any accept-encoding key, even nil, turns off
+      # Net::HTTP's default Accept-Encoding and its gzip/deflate decoding, and
+      # Mailchimp sends gzip-compressed error bodies. A caller's own
+      # accept-encoding header (applied below) turns decoding off as well.
+      http_request = http_method.new(uri, "content-type" => "application/json")
 
       headers.each { |key, value| http_request[key] = value }
       http_request.body = body

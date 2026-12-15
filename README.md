@@ -5,7 +5,7 @@ with Mailchimp's REST API, featuring automatic retries, pagination support, and 
 
 ## Features
 
-- Supports Ruby versions: 2.6 through 3.3, head, jruby-9.4, truffleruby-24
+- Supports Ruby versions: 3.3 through 4.0, head, jruby-10.0, truffleruby-24
 - Zero dependencies
 - Configurable auto-retries
 - Built-in pagination support
@@ -109,6 +109,11 @@ response = MailchimpAPI.post(
   body: { email_address: 'user@example.com' }
 )
 ```
+
+All methods also accept `query:` and `headers:`. Responses are requested with
+Net::HTTP's default `Accept-Encoding` and gzip/deflate bodies are decompressed
+automatically. If you pass your own `accept-encoding` header, Net::HTTP turns
+decompression off and you get the body exactly as the server sent it.
 
 ### Working with Responses
 

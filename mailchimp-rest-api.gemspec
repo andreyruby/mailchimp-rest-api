@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description = "Marketing Mailchimp REST API with no dependencies."
   spec.homepage = "https://github.com/andreyruby/mailchimp-rest-api"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 2.6.0"
+  spec.required_ruby_version = ">= 3.3.0"
 
   spec.metadata = {
     "bug_tracker_uri" => spec.homepage + "/issues",

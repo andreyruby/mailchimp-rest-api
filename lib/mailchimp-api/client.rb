@@ -31,7 +31,8 @@ module MailchimpAPI
     # @param path [String] API endpoint path
     # @param query [Hash] Optional query parameters
     # @param body [Hash] Optional request body
-    # @param headers [Hash] Optional request headers
+    # @param headers [Hash] Optional request headers. Setting "accept-encoding" turns off
+    #   Net::HTTP's automatic gzip/deflate decompression of the response body
     # @return [Response] API response
     # @example
     #   client.post("/lists", body: { name: "New List" })
@@ -43,7 +44,8 @@ module MailchimpAPI
     # @param path [String] API endpoint path
     # @param query [Hash] Optional query parameters
     # @param body [Hash] Optional request body
-    # @param headers [Hash] Optional request headers
+    # @param headers [Hash] Optional request headers. Setting "accept-encoding" turns off
+    #   Net::HTTP's automatic gzip/deflate decompression of the response body
     # @return [Response] API response
     # @example
     #   client.get("/lists")
@@ -55,7 +57,8 @@ module MailchimpAPI
     # @param path [String] API endpoint path
     # @param query [Hash] Optional query parameters
     # @param body [Hash] Optional request body
-    # @param headers [Hash] Optional request headers
+    # @param headers [Hash] Optional request headers. Setting "accept-encoding" turns off
+    #   Net::HTTP's automatic gzip/deflate decompression of the response body
     # @return [Response] API response
     # @example
     #   client.patch("/lists/123", body: { name: "Updated List" })
@@ -67,7 +70,8 @@ module MailchimpAPI
     # @param path [String] API endpoint path
     # @param query [Hash] Optional query parameters
     # @param body [Hash] Optional request body
-    # @param headers [Hash] Optional request headers
+    # @param headers [Hash] Optional request headers. Setting "accept-encoding" turns off
+    #   Net::HTTP's automatic gzip/deflate decompression of the response body
     # @return [Response] API response
     # @example
     #   client.put("/lists/123", body: { name: "Updated List" })
@@ -79,7 +83,8 @@ module MailchimpAPI
     # @param path [String] API endpoint path
     # @param query [Hash] Optional query parameters
     # @param body [Hash] Optional request body
-    # @param headers [Hash] Optional request headers
+    # @param headers [Hash] Optional request headers. Setting "accept-encoding" turns off
+    #   Net::HTTP's automatic gzip/deflate decompression of the response body
     # @return [Response] API response
     # @example
     #   client.delete("/lists/123")
