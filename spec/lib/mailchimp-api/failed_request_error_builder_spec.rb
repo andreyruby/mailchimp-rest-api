@@ -1,18 +1,20 @@
 # frozen_string_literal: true
 
 RSpec.describe MailchimpAPI::FailedRequestErrorBuilder do
-  data = [
-    [Net::HTTPBadRequest, MailchimpAPI::Errors::BadRequest].freeze,                     # 400
-    [Net::HTTPUnauthorized, MailchimpAPI::Errors::Unauthorized].freeze,                 # 401
-    [Net::HTTPForbidden, MailchimpAPI::Errors::Forbidden].freeze,                       # 403
-    [Net::HTTPNotFound, MailchimpAPI::Errors::NotFound].freeze,                         # 404
-    [Net::HTTPMethodNotAllowed, MailchimpAPI::Errors::MethodNotAllowed].freeze,         # 405
-    [Net::HTTPRequestURITooLong, MailchimpAPI::Errors::RequestURITooLong].freeze,       # 414
-    [Net::HTTPUnprocessableEntity, MailchimpAPI::Errors::UnprocessableEntity].freeze,   # 422
-    [Net::HTTPUpgradeRequired, MailchimpAPI::Errors::UpgradeRequired].freeze,           # 422
-    [Net::HTTPTooManyRequests, MailchimpAPI::Errors::TooManyRequests].freeze,           # 429
-    [Net::HTTPServerError, MailchimpAPI::Errors::ServerError].freeze                    # 5xx
-  ].freeze
+  let(:data) do
+    [
+      [Net::HTTPBadRequest, MailchimpAPI::Errors::BadRequest].freeze,                     # 400
+      [Net::HTTPUnauthorized, MailchimpAPI::Errors::Unauthorized].freeze,                 # 401
+      [Net::HTTPForbidden, MailchimpAPI::Errors::Forbidden].freeze,                       # 403
+      [Net::HTTPNotFound, MailchimpAPI::Errors::NotFound].freeze,                         # 404
+      [Net::HTTPMethodNotAllowed, MailchimpAPI::Errors::MethodNotAllowed].freeze,         # 405
+      [Net::HTTPRequestURITooLong, MailchimpAPI::Errors::RequestURITooLong].freeze,       # 414
+      [Net::HTTPUnprocessableEntity, MailchimpAPI::Errors::UnprocessableEntity].freeze,   # 422
+      [Net::HTTPUpgradeRequired, MailchimpAPI::Errors::UpgradeRequired].freeze,           # 422
+      [Net::HTTPTooManyRequests, MailchimpAPI::Errors::TooManyRequests].freeze,           # 429
+      [Net::HTTPServerError, MailchimpAPI::Errors::ServerError].freeze                    # 5xx
+    ].freeze
+  end
 
   let(:request) { "REQUEST" }
   let(:failed_request_error) { "ERROR" }
