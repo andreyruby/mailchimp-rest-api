@@ -193,7 +193,7 @@ end
 
 require_relative "mailchimp-api/pagination/list_each_item_helper"
 require_relative "mailchimp-api/pagination/prepare_query_params"
-require_relative "mailchimp-api/utils/path_escape"
+require_relative "mailchimp-api/utils/id_validation"
 require_relative "mailchimp-api/resource"
 require_relative "mailchimp-api/resources/audience/utils/subscriber_hash"
 require_relative "mailchimp-api/resources/audience/interest_categories"

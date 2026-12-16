@@ -7,7 +7,7 @@ module MailchimpAPI
     class Content < Resource
       # Module with endpoints for Campaign::Content APIs
       module APIs
-        include MailchimpAPI::Utils::PathEscape
+        include MailchimpAPI::Utils::IDValidation
 
         # Get campaign content
         # @param campaign_id [String] The ID of the campaign
@@ -16,9 +16,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing campaign content details
         # @example Get the the HTML and plain-text content for a campaign.
-        #   campaign_content.show('campaign789')
+        #   campaign_content.show('839488a60b')
         def show(campaign_id, query: nil, body: nil, headers: nil)
-          path = "/campaigns/#{path_escape(campaign_id)}/content"
+          path = "/campaigns/#{hex_id(campaign_id)}/content"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -29,11 +29,11 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing updated campaign content details
         # @example Set a campaign plain-text and HTML content
-        #   campaigns.update('campaign789', body: {
+        #   campaigns.update('839488a60b', body: {
         #     plain_text: 'Plain Text', html: { "<p>Raw HTML</p>" }
         #   })
         def update(campaign_id, query: nil, body: nil, headers: nil)
-          path = "/campaigns/#{path_escape(campaign_id)}/content"
+          path = "/campaigns/#{hex_id(campaign_id)}/content"
           client.put(path, query: query, body: body, headers: headers)
         end
       end

@@ -11,8 +11,9 @@
 - Add `retries: {max_retry_after:}` to honour `Retry-After` on retried 429/5xx
   responses up to that many seconds, and stop retrying when it asks to wait
   longer (off by default)
-- Escape IDs in resource paths, so an ID such as `../campaigns/1` or `1?a=b`
-  can't change the requested endpoint
+- Validate IDs in resource paths (hexadecimal, or numeric for segment and
+  merge field IDs) and raise `ArgumentError` otherwise, so an ID such as
+  `../campaigns/1` or `1?a=b` can't change the requested endpoint
 - Raise `ArgumentError` for request paths that lead to another host than the
   Mailchimp API, so the API key is never sent elsewhere
 
