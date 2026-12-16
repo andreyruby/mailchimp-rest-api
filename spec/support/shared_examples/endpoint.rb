@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
 RSpec.shared_examples "endpoint" do |http_method:, path:, api_method:, path_args: {}|
-  injected_args = path_args.dup
-  injected_args[:subscriber_hash] = Digest::MD5.hexdigest(path_args[:email].downcase) if path_args.key?(:email)
-  path = format(path, injected_args)
+  let(:expected_path) do
+    injected_args = path_args.dup
+    injected_args[:subscriber_hash] = Digest::MD5.hexdigest(path_args[:email].downcase) if path_args.key?(:email)
+    format(path, injected_args)
+  end
 
   let(:query) { {a: 1} }
   let(:body) { {b: 2} }
@@ -18,7 +20,7 @@ RSpec.shared_examples "endpoint" do |http_method:, path:, api_method:, path_args
       expect(response).to eq "RESPONSE"
 
       expect(client).to have_received(http_method)
-        .with(path, query: hash_including(query), body: hash_including(body), headers: hash_including(headers))
+        .with(expected_path, query: hash_including(query), body: hash_including(body), headers: hash_including(headers))
     end
   end
 
@@ -34,7 +36,7 @@ RSpec.shared_examples "endpoint" do |http_method:, path:, api_method:, path_args
       expect(response).to eq "RESPONSE"
 
       expect(client).to have_received(http_method)
-        .with(path, query: hash_including(query), body: hash_including(body), headers: hash_including(headers))
+        .with(expected_path, query: hash_including(query), body: hash_including(body), headers: hash_including(headers))
     end
   end
 end
