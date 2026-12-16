@@ -4,6 +4,7 @@
 
 - Response bodies use the response charset (UTF-8) instead of binary strings;
   set `http_opts: {response_body_encoding: false}` for the old behavior
+- Add `Response#json_parse_error` to tell a broken JSON body from a non-JSON one
 
 ## [0.6.0] - 2026-12-16
 

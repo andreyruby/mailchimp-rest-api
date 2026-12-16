@@ -127,6 +127,7 @@ response.failed?   # true for non-2xx status codes
 response.body      # Parsed JSON body (symbolized keys)
 response[:field]   # Access specific field (returns nil if missing)
 response.fetch(:field)  # Access field (raises KeyError if missing)
+response.json_parse_error  # JSON::ParserError if a JSON body could not be parsed, else nil
 
 # Access HTTP details
 response.http_status
