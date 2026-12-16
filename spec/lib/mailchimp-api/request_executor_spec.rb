@@ -33,6 +33,23 @@ RSpec.describe MailchimpAPI::RequestExecutor do
     end
   end
 
+  context "with non-JSON error body" do
+    before do
+      stub_request(:get, uri).to_return(status: 400, headers: {"content-type" => "text/html"}, body: "<html>oops</html>")
+    end
+
+    it "does not add body to error message by default" do
+      expect { execute }.to raise_error(MailchimpAPI::Errors::BadRequest, "400 ")
+    end
+
+    it "adds body to error message when error_body_snippet_bytes is set" do
+      executer = described_class.new(request, retries: retries, error_body_snippet_bytes: 6)
+
+      expect { executer.call }
+        .to raise_error(MailchimpAPI::Errors::BadRequest, %(400 \n  (content-type: text/html) "<html>"...))
+    end
+  end
+
   context "with network error happening during request" do
     let(:retries_enabled) { true }
 

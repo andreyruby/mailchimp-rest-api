@@ -25,13 +25,14 @@ module MailchimpAPI
       # Creates a new error instance based on the HTTP response
       # @param request [Request] The original request that failed
       # @param response [Response] The response containing the error
+      # @param error_body_snippet_bytes [Integer, nil] Bytes of a non-JSON body to add to the message
       # @return [Errors::FailedRequest] Appropriate error instance
-      def call(request:, response:)
+      def call(request:, response:, error_body_snippet_bytes: nil)
         http_response = response.http_response
         error_message = "#{http_response.code} #{http_response.message}"
         error_class = find_error_class(http_response)
 
-        error_class.new(error_message, response: response, request: request)
+        error_class.new(error_message, response: response, request: request, body_snippet_bytes: error_body_snippet_bytes)
       end
 
       private

@@ -13,14 +13,19 @@ module MailchimpAPI
     # @return [Hash] Retry configuration options
     attr_reader :retries
 
+    # @return [Integer, nil] Bytes of a non-JSON error body to add to error messages
+    attr_reader :error_body_snippet_bytes
+
     # Creates a new request executor
     # @param request [Request] The request to execute
     # @param http_opts [Hash] HTTP client configuration options
     # @param retries [Hash] Retry configuration options
-    def initialize(request, http_opts: {}, retries: {})
+    # @param error_body_snippet_bytes [Integer, nil] Bytes of a non-JSON error body to add to error messages
+    def initialize(request, http_opts: {}, retries: {}, error_body_snippet_bytes: nil)
       @request = request
       @http_opts = http_opts
       @retries = retries
+      @error_body_snippet_bytes = error_body_snippet_bytes
     end
 
     # Executes the request with retry logic
@@ -29,7 +34,11 @@ module MailchimpAPI
     # @raise [Errors::NetworkError] If a network error occurs and cannot be retried
     def call
       response = execute_request
-      raise FailedRequestErrorBuilder.call(request: request, response: response) if response.failed?
+      if response.failed?
+        raise FailedRequestErrorBuilder.call(
+          request: request, response: response, error_body_snippet_bytes: error_body_snippet_bytes
+        )
+      end
 
       response
     end

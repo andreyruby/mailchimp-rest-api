@@ -150,6 +150,14 @@ rescue MailchimpAPI::Errors::NetworkError => e
 end
 ```
 
+Error messages include the response body when it is a JSON object. Other
+bodies (for example an HTML error page) are left out by default. To include
+their content type and first bytes, set `error_body_snippet_bytes`:
+
+```ruby
+client = MailchimpAPI::Client.new(api_key: ENV['MAILCHIMP_API_KEY'], error_body_snippet_bytes: 500)
+```
+
 Available error classes:
 
 - `NetworkError` - Network-related issues

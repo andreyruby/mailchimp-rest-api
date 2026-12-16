@@ -15,16 +15,18 @@ module MailchimpAPI
     # @param http_opts [Hash] Optional HTTP client configuration
     # @param retries [Integer] Number of retries for failed requests
     # @raise [ArgumentError] if api_key is invalid
+    # @param error_body_snippet_bytes [Integer, nil] When an error response body is not a JSON
+    #   object, add up to this many bytes of it to the error message (nil, the default: don't)
     # @example
     #   client = MailchimpAPI::Client.new(api_key: "your-api-key-here")
-    def initialize(api_key:, http_opts: nil, retries: nil)
+    def initialize(api_key:, http_opts: nil, retries: nil, error_body_snippet_bytes: nil)
       raise ArgumentError, "Invalid api_key" unless /\w+-\w+/.match?(api_key) # <token>-<dc>
       dc = api_key.split("-", 2).last # initial api_key must have format
 
       @api_key = api_key
       @api_url = "https://#{dc}.api.mailchimp.com/#{API_VERSION}/"
       @authorization_token = "Bearer #{api_key}"
-      @config = Config.new(http_opts: http_opts, retries: retries)
+      @config = Config.new(http_opts: http_opts, retries: retries, error_body_snippet_bytes: error_body_snippet_bytes)
     end
 
     # Sends a POST request to the Mailchimp API
@@ -102,7 +104,12 @@ module MailchimpAPI
     def execute(http_method, path, query:, body:, headers:)
       headers = {"authorization" => authorization_token}.merge!(headers || {})
       request = new_request(http_method, path: path, query: query, body: body, headers: headers)
-      RequestExecutor.new(request, http_opts: config.http_opts, retries: config.retries).call
+      RequestExecutor.new(
+        request,
+        http_opts: config.http_opts,
+        retries: config.retries,
+        error_body_snippet_bytes: config.error_body_snippet_bytes
+      ).call
     end
 
     def new_request(http_method, path:, query:, body:, headers:)

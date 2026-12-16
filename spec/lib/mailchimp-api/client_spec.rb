@@ -4,11 +4,13 @@ RSpec.describe MailchimpAPI::Client do
   subject(:client) { described_class.new(**opts) }
 
   let(:opts) { {api_key: "APIKEY-DC"} }
-  let(:config) { instance_double(MailchimpAPI::Config, retries: "RETRIES", http_opts: "HTTP_OPTS") }
+  let(:config) do
+    instance_double(MailchimpAPI::Config, retries: "RETRIES", http_opts: "HTTP_OPTS", error_body_snippet_bytes: "BYTES")
+  end
 
   before do
     allow(MailchimpAPI::Config).to receive(:new)
-      .with(retries: nil, http_opts: nil)
+      .with(retries: nil, http_opts: nil, error_body_snippet_bytes: nil)
       .and_return(config)
   end
 
@@ -55,7 +57,7 @@ RSpec.describe MailchimpAPI::Client do
             )
 
           expect(MailchimpAPI::RequestExecutor).to have_received(:new)
-            .with(request, http_opts: "HTTP_OPTS", retries: "RETRIES")
+            .with(request, http_opts: "HTTP_OPTS", retries: "RETRIES", error_body_snippet_bytes: "BYTES")
 
           expect(request_executor).to have_received(:call).with(no_args)
         end

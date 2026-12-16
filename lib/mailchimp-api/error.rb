@@ -36,6 +36,8 @@ module MailchimpAPI
       # @param message [String, nil] Error message
       # @param request [Request] The request that failed
       # @param response [Response] The response received from Mailchimp
+      # @param body_snippet_bytes [Integer, nil] When the body is not a JSON object, add up to
+      #   this many bytes of it to the message (nil: don't)
       # @example
       #   begin
       #     client.get("/lists/123")
@@ -43,7 +45,7 @@ module MailchimpAPI
       #     puts e.error_title # => "Resource Not Found"
       #     puts e.error_detail # => "The requested resource could not be found."
       #   end
-      def initialize(message = nil, request:, response:)
+      def initialize(message = nil, request:, response:, body_snippet_bytes: nil)
         @request = request
         @response = response
 
@@ -56,8 +58,32 @@ module MailchimpAPI
         @error_fields = data[:errors]
         @error_instance = data[:instance]
 
-        message += "\n  #{response.http_body}" unless data.empty?
+        details = response_details(response, data, body_snippet_bytes)
+        message = "#{message}#{details}" if details
         super(message)
+      end
+
+      private
+
+      # Response body for the error message: the body as is when it is a JSON
+      # object. Otherwise, when body_snippet_bytes is set, content type/encoding
+      # and an inspected, truncated snippet, so that unexpected bodies (HTML,
+      # compressed bytes) are visible.
+      def response_details(response, data, body_snippet_bytes)
+        return "\n  #{response.http_body}" unless data.empty?
+        return unless body_snippet_bytes&.positive?
+
+        body = response.http_body
+        return if !body.is_a?(String) || body.empty?
+
+        snippet = body.byteslice(0, body_snippet_bytes).inspect
+        snippet += "..." if body.bytesize > body_snippet_bytes
+        "\n  #{content_description(response.http_headers)}#{snippet}"
+      end
+
+      def content_description(headers)
+        parts = %w[content-type content-encoding].filter_map { |name| "#{name}: #{headers[name]}" if headers[name] }
+        parts.empty? ? "" : "(#{parts.join(", ")}) "
       end
     end
 

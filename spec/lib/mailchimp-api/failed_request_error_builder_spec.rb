@@ -33,7 +33,8 @@ RSpec.describe MailchimpAPI::FailedRequestErrorBuilder do
       response = MailchimpAPI::Response.new(http_response, request: request)
 
       expect(described_class.call(response: response, request: request)).to equal failed_request_error
-      expect(MailchimpAPI::Errors::FailedRequest).to have_received(:new).with("CODE MESSAGE", request: request, response: response)
+      expect(MailchimpAPI::Errors::FailedRequest).to have_received(:new)
+        .with("CODE MESSAGE", request: request, response: response, body_snippet_bytes: nil)
     end
   end
 
@@ -43,6 +44,16 @@ RSpec.describe MailchimpAPI::FailedRequestErrorBuilder do
     response = MailchimpAPI::Response.new(http_response, request: request)
 
     expect(described_class.call(response: response, request: request)).to equal failed_request_error
-    expect(MailchimpAPI::Errors::FailedRequest).to have_received(:new).with("CODE MESSAGE", request: request, response: response)
+    expect(MailchimpAPI::Errors::FailedRequest).to have_received(:new)
+      .with("CODE MESSAGE", request: request, response: response, body_snippet_bytes: nil)
+  end
+
+  it "passes error_body_snippet_bytes to error" do
+    http_response = build_http_response(Net::HTTPBadRequest)
+    response = MailchimpAPI::Response.new(http_response, request: request)
+
+    described_class.call(response: response, request: request, error_body_snippet_bytes: 100)
+    expect(MailchimpAPI::Errors::FailedRequest).to have_received(:new)
+      .with("CODE MESSAGE", request: request, response: response, body_snippet_bytes: 100)
   end
 end
