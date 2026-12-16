@@ -94,6 +94,15 @@ module MailchimpAPI
       http_request.each_header.to_h
     end
 
+    # Instance representation string. Default was overwritten to hide the
+    # Authorization header (API key), query and body
+    # @return [String] String representation of the request
+    # @example
+    #   request.inspect # => "#<MailchimpAPI::Request GET /3.0/lists>"
+    def inspect
+      "#<#{self.class.name} #{method} #{uri.path}>"
+    end
+
     private
 
     # @api private

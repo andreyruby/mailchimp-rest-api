@@ -5,6 +5,8 @@
 - Validate the data center part of `api_key` (`<token>-<dc>`, e.g. `-us21`)
   strictly: it is used in the API host name, and a crafted key could send
   requests and the key to another host
+- Hide the API key from `Client#inspect` and `Request#inspect` (also used by
+  `pp`), so it does not end up in consoles, logs or error reports
 - Response bodies use the response charset (UTF-8) instead of binary strings;
   set `http_opts: {response_body_encoding: false}` for the old behavior
 - Add `Response#json_parse_error` to tell a broken JSON body from a non-JSON one

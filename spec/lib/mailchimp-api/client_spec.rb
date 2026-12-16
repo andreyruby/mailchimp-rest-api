@@ -85,4 +85,23 @@ RSpec.describe MailchimpAPI::Client do
       end
     end
   end
+
+  describe "#inspect" do
+    let(:config) { MailchimpAPI::Config.new }
+
+    it "hides API key" do
+      expect(client.inspect).to match %r{\A#<MailchimpAPI::Client https://\w+\.api\.mailchimp\.com/3\.0/>\z}
+      expect(PP.pp(client, +"")).not_to include("APIKEY")
+    end
+
+    it "hides API key in errors" do
+      stub_request(:get, %r{\.api\.mailchimp\.com/3\.0/lists\z}).to_return(status: 404)
+
+      expect { client.get("lists") }.to raise_error(MailchimpAPI::Errors::NotFound) do |error|
+        [error.inspect, PP.pp(error, +""), error.request.inspect, error.response.inspect].each do |printed|
+          expect(printed).not_to include("APIKEY")
+        end
+      end
+    end
+  end
 end
