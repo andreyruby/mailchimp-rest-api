@@ -6,8 +6,7 @@
 - Fix reading gzip-compressed error responses. Requests had no
   `Accept-Encoding`, Mailchimp answered errors with gzip, and `error_title`,
   `error_detail` and other error fields were lost. Requests now send Net::HTTP's
-  default `Accept-Encoding` and Net::HTTP decompresses the response. A custom
-  `accept-encoding` header turns decompression off.
+  default `Accept-Encoding` and Net::HTTP decompresses the response.
 
 ## [0.5.1] - 2025-06-04
 

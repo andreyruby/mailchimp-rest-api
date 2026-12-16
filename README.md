@@ -110,11 +110,6 @@ response = MailchimpAPI.post(
 )
 ```
 
-All methods also accept `query:` and `headers:`. Responses are requested with
-Net::HTTP's default `Accept-Encoding` and gzip/deflate bodies are decompressed
-automatically. If you pass your own `accept-encoding` header, Net::HTTP turns
-decompression off and you get the body exactly as the server sent it.
-
 ### Working with Responses
 
 The response object provides several useful methods:
