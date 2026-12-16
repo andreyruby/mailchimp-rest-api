@@ -17,9 +17,11 @@ module MailchimpAPI
       @client = client
     end
 
-    # @return global client
-    def self.client
-      MailchimpAPI.client
+    class << self
+      # @return global client
+      def client
+        MailchimpAPI.client
+      end
     end
   end
 end
