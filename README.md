@@ -62,7 +62,8 @@ client = MailchimpAPI::Client.new(
   retries: {
     enabled: true,
     count: 4,
-    sleep: [0, 0.25, 0.75, 1.5]  # Retry delays in seconds
+    sleep: [0, 0.25, 0.75, 1.5],  # Retry delays in seconds
+    max_retry_after: nil          # Seconds: honour Retry-After up to this delay (nil: ignore Retry-After)
   },
   http_opts: {
     read_timeout: 30,
@@ -79,6 +80,16 @@ By default, the client will retry failed requests with the following configurati
 - Enabled: true
 - Retry count: 4
 - Delay between retries: 0, 0.25, 0.75, 1.5 seconds
+- `Retry-After` headers are ignored
+
+To honour `Retry-After` (seconds or HTTP date) on retried responses, set
+`max_retry_after` to the longest delay you accept, in seconds. The client then
+waits for `Retry-After` when it is longer than the configured delay, up to
+`max_retry_after`:
+
+```ruby
+client = MailchimpAPI::Client.new(api_key: ENV['MAILCHIMP_API_KEY'], retries: { max_retry_after: 10 })
+```
 
 Retries are triggered for:
 

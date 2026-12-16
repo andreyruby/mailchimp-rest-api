@@ -8,7 +8,7 @@ RSpec.describe MailchimpAPI::Config do
   context "with default params" do
     it "generates config" do
       expect(config.http_opts).to eq({})
-      expect(config.retries).to eq(enabled: true, count: 4, sleep: [0, 0.25, 0.75, 1.5])
+      expect(config.retries).to eq(enabled: true, count: 4, sleep: [0, 0.25, 0.75, 1.5], max_retry_after: nil)
       expect(config).to be_frozen
     end
   end
@@ -26,7 +26,7 @@ RSpec.describe MailchimpAPI::Config do
 
     it "generates config by merging defaults with provided values" do
       expect(config.http_opts).to eq({open_timeout: 5, read_timeout: 5})
-      expect(config.retries).to eq({enabled: false, count: 4, sleep: [0, 0.25, 0.75, 1.5]})
+      expect(config.retries).to eq({enabled: false, count: 4, sleep: [0, 0.25, 0.75, 1.5], max_retry_after: nil})
       expect(config).to be_frozen
     end
   end
