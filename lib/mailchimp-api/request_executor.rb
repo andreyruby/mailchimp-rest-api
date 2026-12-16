@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "time"
+
 module MailchimpAPI
   # Internal class for executing HTTP requests with retry logic
   # @api private
@@ -53,7 +55,7 @@ module MailchimpAPI
 
     def handle_failed_response(response, retry_number)
       will_retry = retries[:enabled] && retryable?(response, retry_number)
-      will_retry ? retry_request(retry_number) : response
+      will_retry ? retry_request(retry_number, response) : response
     end
 
     def execute_net_http_request
@@ -69,8 +71,8 @@ module MailchimpAPI
       Response.new(http_response, request: request)
     end
 
-    def retry_request(current_retry_number)
-      sleep_time = retry_sleep_seconds(current_retry_number)
+    def retry_request(current_retry_number, response = nil)
+      sleep_time = retry_sleep_seconds(current_retry_number, response)
       sleep(sleep_time) if sleep_time.positive?
       execute_request(retry_number: current_retry_number + 1)
     end
@@ -79,9 +81,30 @@ module MailchimpAPI
       retry_number >= retries[:count]
     end
 
-    def retry_sleep_seconds(current_retry_number)
+    # Configured sleep, or the response's Retry-After when it is longer.
+    # Retry-After is honoured only when retries[:max_retry_after] is set, and
+    # capped by it.
+    def retry_sleep_seconds(current_retry_number, response)
       seconds_per_retry = retries[:sleep]
-      seconds_per_retry[current_retry_number] || seconds_per_retry.last || 1
+      configured = seconds_per_retry[current_retry_number] || seconds_per_retry.last || 1
+
+      max_retry_after = retries[:max_retry_after]
+      retry_after = max_retry_after && response && retry_after_seconds(response)
+      return configured unless retry_after
+
+      retry_after = [retry_after, max_retry_after].min
+      [configured, retry_after].max # never shorter than configured sleep
+    end
+
+    # Parses Retry-After header: delay in seconds or HTTP date (RFC 9110, section 10.2.3)
+    def retry_after_seconds(response)
+      value = response.http_headers["retry-after"]&.strip
+      return if value.nil? || value.empty?
+      return value.to_i if /\A\d+\z/.match?(value)
+
+      [Time.httpdate(value) - Time.now, 0].max
+    rescue ArgumentError
+      nil
     end
 
     def retryable?(response, retry_number)

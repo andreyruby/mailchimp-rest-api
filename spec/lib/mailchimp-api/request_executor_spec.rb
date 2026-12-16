@@ -85,6 +85,88 @@ RSpec.describe MailchimpAPI::RequestExecutor do
     end
   end
 
+  context "with Retry-After header in retryable response" do
+    let(:retries) { {enabled: true, count: 1, sleep: [0.5], max_retry_after: max_retry_after} }
+    let(:max_retry_after) { 10 }
+
+    before do
+      allow(executer).to receive(:sleep)
+      stub_request(:get, uri).to_return(status: 429, headers: retry_after ? {"Retry-After" => retry_after} : {})
+    end
+
+    def expect_sleep(seconds)
+      expect { execute }.to raise_error MailchimpAPI::Errors::TooManyRequests
+      expect(a_request(:get, uri)).to have_been_made.times(2)
+      expect(executer).to have_received(:sleep).once.with(seconds)
+    end
+
+    context "with delay in seconds" do
+      let(:retry_after) { "3" }
+
+      it("sleeps for Retry-After") { expect_sleep(3) }
+    end
+
+    context "with delay above max_retry_after" do
+      let(:retry_after) { "60" }
+
+      it("sleeps for max_retry_after") { expect_sleep(10) }
+    end
+
+    context "without Retry-After header" do
+      let(:retry_after) { nil }
+
+      it("sleeps for configured time") { expect_sleep(0.5) }
+    end
+
+    context "with network error" do
+      let(:retry_after) { "3" }
+
+      before { allow(Net::HTTP).to receive(:start).and_raise(Errno::ECONNRESET) }
+
+      it "sleeps for configured time" do
+        expect { execute }.to raise_error MailchimpAPI::Errors::NetworkError
+        expect(executer).to have_received(:sleep).once.with(0.5)
+      end
+    end
+
+    context "when max_retry_after is not set (default)" do
+      let(:retry_after) { "3" }
+      let(:max_retry_after) { nil }
+
+      it("ignores Retry-After") { expect_sleep(0.5) }
+    end
+
+    context "with delay below configured sleep" do
+      let(:retry_after) { "0" }
+
+      it("sleeps for configured time") { expect_sleep(0.5) }
+    end
+
+    context "with HTTP date" do
+      let(:retry_after) { (Time.now + 5).httpdate }
+
+      it("sleeps until that date") { expect_sleep(a_value_within(1).of(5)) }
+    end
+
+    context "with HTTP date in the past" do
+      let(:retry_after) { (Time.now - 60).httpdate }
+
+      it("sleeps for configured time") { expect_sleep(0.5) }
+    end
+
+    context "with invalid value" do
+      let(:retry_after) { "soon" }
+
+      it("sleeps for configured time") { expect_sleep(0.5) }
+    end
+
+    context "with empty value" do
+      let(:retry_after) { " " }
+
+      it("sleeps for configured time") { expect_sleep(0.5) }
+    end
+  end
+
   context "with 4xx errors (except 401 and 429)" do
     let(:retries_enabled) { true }
 

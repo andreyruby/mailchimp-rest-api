@@ -8,7 +8,7 @@ module MailchimpAPI
     # @return [Hash] Frozen hash containing default settings
     DEFAULTS = {
       http_opts: {}.freeze,
-      retries: {enabled: true, count: 4, sleep: [0, 0.25, 0.75, 1.5].freeze}.freeze
+      retries: {enabled: true, count: 4, sleep: [0, 0.25, 0.75, 1.5].freeze, max_retry_after: nil}.freeze
     }.freeze
 
     # @return [Hash] HTTP client configuration options

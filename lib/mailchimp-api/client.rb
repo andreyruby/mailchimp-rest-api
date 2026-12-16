@@ -13,7 +13,8 @@ module MailchimpAPI
     # Initializes a new Mailchimp API client
     # @param api_key [String] Mailchimp API key in format <token>-<dc>
     # @param http_opts [Hash] Optional HTTP client configuration
-    # @param retries [Integer] Number of retries for failed requests
+    # @param retries [Hash] Optional retry configuration (:enabled, :count, :sleep, :max_retry_after).
+    #   Set :max_retry_after (seconds) to honour Retry-After headers up to that delay; nil (default) ignores them
     # @raise [ArgumentError] if api_key is invalid
     # @example
     #   client = MailchimpAPI::Client.new(api_key: "your-api-key-here")
