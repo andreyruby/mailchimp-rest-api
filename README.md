@@ -83,7 +83,7 @@ By default, the client will retry failed requests with the following configurati
 Retries are triggered for:
 
 - Network errors
-- HTTP status codes: 409, 429, and 5xx responses
+- HTTP status codes: 429 and 5xx responses
 
 ### HTTP Options
 
