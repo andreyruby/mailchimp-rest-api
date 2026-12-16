@@ -6,12 +6,12 @@
 #
 #   MAILCHIMP_LIVE_TEST_API_KEY=<key>-<dc> bundle exec rspec spec/live
 #
-# Errors are triggered with Mailchimp's documented X-Trigger-Error header,
-# so no audience data is read or changed.
+# Errors come from read-only requests: an invalid API key (401) and a
+# missing audience (404). No audience data is read or changed.
 RSpec.describe MailchimpAPI::Client, :live do
-  subject(:client) do
-    described_class.new(api_key: ENV.fetch("MAILCHIMP_LIVE_TEST_API_KEY"), retries: {enabled: false})
-  end
+  subject(:client) { described_class.new(api_key: api_key, retries: {enabled: false}) }
+
+  let(:api_key) { ENV.fetch("MAILCHIMP_LIVE_TEST_API_KEY") }
 
   around do |example|
     WebMock.allow_net_connect!
@@ -20,29 +20,32 @@ RSpec.describe MailchimpAPI::Client, :live do
     WebMock.disable_net_connect!
   end
 
+  def expect_error_from_json_body(error_class, status)
+    expect { yield }.to raise_error(error_class) do |error|
+      expect(error.error_status).to eq status
+      expect(error.error_type).to be_a(String)
+      expect(error.error_title).to be_a(String)
+      expect(error.error_title).not_to start_with("Net::HTTP") # i.e. taken from the JSON body
+      expect(error.error_detail).to be_a(String)
+    end
+  end
+
   it "pings the API" do
     response = client.get("/ping")
 
     expect(response.body).to include(:health_status)
   end
 
-  {
-    "BadRequest" => [MailchimpAPI::Errors::BadRequest, 400],
-    "ResourceNotFound" => [MailchimpAPI::Errors::NotFound, 404]
-  }.each do |trigger, (error_class, status)|
-    it "builds #{error_class} from Mailchimp's #{trigger} error body" do
-      error = nil
-      begin
-        client.get("/ping", headers: {"X-Trigger-Error" => trigger})
-      rescue error_class => e
-        error = e
-      end
+  it "builds MailchimpAPI::Errors::Unauthorized for an invalid API key" do
+    dc = api_key.split("-").last
+    invalid_client = described_class.new(api_key: "invalidkey-#{dc}", retries: {enabled: false})
 
-      expect(error).to be_a error_class
-      expect(error.error_status).to eq status
-      expect(error.error_title).to be_a(String)
-      expect(error.error_title).not_to start_with("Net::HTTP") # i.e. taken from the JSON body
-      expect(error.error_detail).to be_a(String)
+    expect_error_from_json_body(MailchimpAPI::Errors::Unauthorized, 401) { invalid_client.get("/ping") }
+  end
+
+  it "builds MailchimpAPI::Errors::NotFound for a missing audience" do
+    expect_error_from_json_body(MailchimpAPI::Errors::NotFound, 404) do
+      client.get("/lists/mailchimp-rest-api-live-spec-missing")
     end
   end
 end
