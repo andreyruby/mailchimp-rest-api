@@ -7,6 +7,7 @@ module MailchimpAPI
     class Webhooks < Resource
       # Module with endpoints for Webhooks APIs
       module APIs
+        include MailchimpAPI::Utils::IDValidation
         include Pagination::ListEachItemHelper
 
         # List webhooks for a specific list
@@ -16,9 +17,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing webhooks
         # @example Get webhooks for a list
-        #   webhooks.list('list123')
+        #   webhooks.list('4ca5becb8d')
         def list(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks"
+          path = "/lists/#{hex_id(list_id)}/webhooks"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -31,12 +32,12 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing the created webhook
         # @example Create a webhook for subscribe events
-        #   webhooks.create('list123', body: {
+        #   webhooks.create('4ca5becb8d', body: {
         #     url: 'https://example.com/webhook',
         #     events: { subscribe: true }
         #   })
         def create(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks"
+          path = "/lists/#{hex_id(list_id)}/webhooks"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -48,9 +49,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing webhook details
         # @example Get details for a webhook
-        #   webhooks.show('list123', 'webhook456')
+        #   webhooks.show('4ca5becb8d', '5d9a5e3f7b')
         def show(list_id, webhook_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks/#{webhook_id}"
+          path = "/lists/#{hex_id(list_id)}/webhooks/#{hex_id(webhook_id)}"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -62,9 +63,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response
         # @example Delete a webhook
-        #   webhooks.delete('list123', 'webhook456')
+        #   webhooks.delete('4ca5becb8d', '5d9a5e3f7b')
         def delete(list_id, webhook_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks/#{webhook_id}"
+          path = "/lists/#{hex_id(list_id)}/webhooks/#{hex_id(webhook_id)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 
@@ -76,11 +77,11 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing updated webhook
         # @example Update webhook events
-        #   webhooks.update('list123', 'webhook456', body: {
+        #   webhooks.update('4ca5becb8d', '5d9a5e3f7b', body: {
         #     events: { subscribe: true, unsubscribe: true }
         #   })
         def update(list_id, webhook_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks/#{webhook_id}"
+          path = "/lists/#{hex_id(list_id)}/webhooks/#{hex_id(webhook_id)}"
           client.patch(path, query: query, body: body, headers: headers)
         end
 
@@ -91,7 +92,7 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @yield [Hash] Each webhook
         # @example Iterate through webhooks
-        #   webhooks.each('list123') do |webhook|
+        #   webhooks.each('4ca5becb8d') do |webhook|
         #     puts webhook[:url]
         #   end
         def each(list_id, query: nil, body: nil, headers: nil, &block)

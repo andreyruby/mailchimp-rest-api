@@ -6,6 +6,7 @@ module MailchimpAPI
   class Campaigns < Resource
     # Module with endpoints for Campaigns APIs
     module APIs
+      include MailchimpAPI::Utils::IDValidation
       include Pagination::ListEachItemHelper
 
       # List campaigns
@@ -39,9 +40,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response containing campaign details
       # @example Get details for a campaign
-      #   campaigns.show('campaign789')
+      #   campaigns.show('839488a60b')
       def show(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}"
+        path = "/campaigns/#{hex_id(campaign_id)}"
         client.get(path, query: query, body: body, headers: headers)
       end
 
@@ -52,9 +53,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response
       # @example Delete a campaign
-      #   campaigns.delete('campaign789')
+      #   campaigns.delete('839488a60b')
       def delete(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}"
+        path = "/campaigns/#{hex_id(campaign_id)}"
         client.delete(path, query: query, body: body, headers: headers)
       end
 
@@ -65,11 +66,11 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response containing updated campaign
       # @example Update a campaign title
-      #   campaigns.update('campaign789', body: {
+      #   campaigns.update('839488a60b', body: {
       #     settings: { title: 'Updated Title' }
       #   })
       def update(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}"
+        path = "/campaigns/#{hex_id(campaign_id)}"
         client.patch(path, query: query, body: body, headers: headers)
       end
 
@@ -96,9 +97,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with no content (204)
       # @example Cancel sending campaign
-      #   campaigns.cancel_send('campaign789')
+      #   campaigns.cancel_send('839488a60b')
       def cancel_send(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/cancel-send"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/cancel-send"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -112,9 +113,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with no content (204)
       # @example Send campaign
-      #   campaigns.action_send('campaign789')
+      #   campaigns.action_send('839488a60b')
       def action_send(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/send"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/send"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -128,9 +129,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with no content (204)
       # @example Schedule campaign
-      #   campaigns.schedule('campaign789')
+      #   campaigns.schedule('839488a60b')
       def schedule(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/schedule"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/schedule"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -143,9 +144,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with no content (204)
       # @example Unschedule campaign
-      #   campaigns.unschedule('campaign789')
+      #   campaigns.unschedule('839488a60b')
       def unschedule(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/unschedule"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/unschedule"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -157,9 +158,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with no content (204)
       # @example Pause campaign
-      #   campaigns.pause('campaign789')
+      #   campaigns.pause('839488a60b')
       def pause(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/pause"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/pause"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -171,9 +172,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with no content (204)
       # @example Resume campaign
-      #   campaigns.resume('campaign789')
+      #   campaigns.resume('839488a60b')
       def resume(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/resume"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/resume"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -186,9 +187,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with new campaign details
       # @example Replicate campaign
-      #   campaigns.replicate('campaign789')
+      #   campaigns.replicate('839488a60b')
       def replicate(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/replicate"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/replicate"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -200,9 +201,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with no content (204)
       # @example Send test email
-      #   campaigns.test('campaign789', body: { test_emails: ["user1@example.com"], send_type: "html" })
+      #   campaigns.test('839488a60b', body: { test_emails: ["user1@example.com"], send_type: "html" })
       def test(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/test"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/test"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -215,9 +216,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response with new campaign details
       # @example Resend campaign to new subscribers
-      #   campaigns.resend('campaign789', body: { shortcut_type: 'to_new_subscribers' })
+      #   campaigns.resend('839488a60b', body: { shortcut_type: 'to_new_subscribers' })
       def resend(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/create-resend"
+        path = "/campaigns/#{hex_id(campaign_id)}/actions/create-resend"
         client.post(path, query: query, body: body, headers: headers)
       end
     end

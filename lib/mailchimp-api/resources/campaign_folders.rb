@@ -6,6 +6,7 @@ module MailchimpAPI
   class CampaignFolders < Resource
     # Module with endpoints for CampaignFolders APIs
     module APIs
+      include MailchimpAPI::Utils::IDValidation
       include Pagination::ListEachItemHelper
 
       # List campaign folders
@@ -40,9 +41,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response containing campaign folder details
       # @example Get details for a campaign folder
-      #   campaign_folders.show('folder789')
+      #   campaign_folders.show('a4b830b')
       def show(folder_id, query: nil, body: nil, headers: nil)
-        path = "/campaign-folders/#{folder_id}"
+        path = "/campaign-folders/#{hex_id(folder_id)}"
         client.get(path, query: query, body: body, headers: headers)
       end
 
@@ -53,9 +54,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response
       # @example Delete a campaign folder
-      #   campaign_folders.delete('folder789')
+      #   campaign_folders.delete('a4b830b')
       def delete(folder_id, query: nil, body: nil, headers: nil)
-        path = "/campaign-folders/#{folder_id}"
+        path = "/campaign-folders/#{hex_id(folder_id)}"
         client.delete(path, query: query, body: body, headers: headers)
       end
 
@@ -66,11 +67,11 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response containing updated campaign folder
       # @example Update a campaign folder name
-      #   campaign_folders.update('folder789', body: {
+      #   campaign_folders.update('a4b830b', body: {
       #     name: 'Updated Interest Name'
       #   })
       def update(folder_id, query: nil, body: nil, headers: nil)
-        path = "/campaign-folders/#{folder_id}"
+        path = "/campaign-folders/#{hex_id(folder_id)}"
         client.patch(path, query: query, body: body, headers: headers)
       end
 

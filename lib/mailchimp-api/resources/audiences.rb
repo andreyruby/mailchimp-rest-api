@@ -6,6 +6,7 @@ module MailchimpAPI
   class Audiences < Resource
     # Module with endpoints for Audiences APIs
     module APIs
+      include MailchimpAPI::Utils::IDValidation
       include Pagination::ListEachItemHelper
 
       # List audiences
@@ -39,9 +40,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response containing audience details
       # @example Get details for an audience
-      #   audiences.show('audience789')
+      #   audiences.show('fde02ad86b')
       def show(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{hex_id(list_id)}"
         client.get(path, query: query, body: body, headers: headers)
       end
 
@@ -52,9 +53,9 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response
       # @example Delete an audience
-      #   audiences.delete('audience789')
+      #   audiences.delete('fde02ad86b')
       def delete(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{hex_id(list_id)}"
         client.delete(path, query: query, body: body, headers: headers)
       end
 
@@ -65,11 +66,11 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response containing updated audience
       # @example Update an audience name
-      #   audiences.update('audience789', body: {
+      #   audiences.update('fde02ad86b', body: {
       #     name: 'Updated Audience Name'
       #   })
       def update(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{hex_id(list_id)}"
         client.patch(path, query: query, body: body, headers: headers)
       end
 
@@ -80,12 +81,12 @@ module MailchimpAPI
       # @param headers [Hash] Optional request headers
       # @return [Response] API response containing updated audience
       # @example Update existing members
-      #   audiences.update('audience789', body: {
+      #   audiences.update('fde02ad86b', body: {
       #     members: members,
       #     update_existing: true
       #   })
       def batch_update_members(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{hex_id(list_id)}"
         client.post(path, query: query, body: body, headers: headers)
       end
 

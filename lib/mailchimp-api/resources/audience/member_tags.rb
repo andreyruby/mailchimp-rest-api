@@ -7,6 +7,7 @@ module MailchimpAPI
     class MemberTags < Resource
       # Module with endpoints for MemberTags APIs
       module APIs
+        include MailchimpAPI::Utils::IDValidation
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
@@ -18,9 +19,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing member tags
         # @example Get tags for a member
-        #   member_tags.list('list123', 'user@example.com')
+        #   member_tags.list('4ca5becb8d', 'user@example.com')
         def list(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
+          path = "/lists/#{hex_id(list_id)}/members/#{subscriber_hash(email)}/tags"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -33,14 +34,14 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing update status
         # @example Add tags to a member
-        #   member_tags.create('list123', 'user@example.com', body: {
+        #   member_tags.create('4ca5becb8d', 'user@example.com', body: {
         #     tags: [
         #       { name: 'Customer', status: 'active' },
         #       { name: 'VIP', status: 'active' }
         #     ]
         #   })
         def create(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
+          path = "/lists/#{hex_id(list_id)}/members/#{subscriber_hash(email)}/tags"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -52,7 +53,7 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @yield [Hash] Each member tag
         # @example Iterate through member tags
-        #   member_tags.each('list123', 'user@example.com') do |tag|
+        #   member_tags.each('4ca5becb8d', 'user@example.com') do |tag|
         #     puts tag[:name]
         #   end
         def each(list_id, email, query: nil, body: nil, headers: nil, &block)

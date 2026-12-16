@@ -7,6 +7,7 @@ module MailchimpAPI
     class InterestCategories < Resource
       # Module with endpoints for InterestCategories
       module APIs
+        include MailchimpAPI::Utils::IDValidation
         include Pagination::ListEachItemHelper
 
         # List interest categories for a specific list
@@ -16,9 +17,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing interest categories
         # @example Get interest categories for a list
-        #   interest_categories.list('list123')
+        #   interest_categories.list('4ca5becb8d')
         def list(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories"
+          path = "/lists/#{hex_id(list_id)}/interest-categories"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -31,12 +32,12 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing the created interest category
         # @example Create a checkbox interest category
-        #   interest_categories.create('list123', body: {
+        #   interest_categories.create('4ca5becb8d', body: {
         #     title: 'Favorite Products',
         #     type: 'checkboxes'
         #   })
         def create(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories"
+          path = "/lists/#{hex_id(list_id)}/interest-categories"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -48,9 +49,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing interest category details
         # @example Get details for an interest category
-        #   interest_categories.show('list123', 'category456')
+        #   interest_categories.show('4ca5becb8d', '355a72bfc3')
         def show(list_id, interest_category_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories/#{interest_category_id}"
+          path = "/lists/#{hex_id(list_id)}/interest-categories/#{hex_id(interest_category_id)}"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -62,9 +63,9 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response
         # @example Delete an interest category
-        #   interest_categories.delete('list123', 'category456')
+        #   interest_categories.delete('4ca5becb8d', '355a72bfc3')
         def delete(list_id, interest_category_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories/#{interest_category_id}"
+          path = "/lists/#{hex_id(list_id)}/interest-categories/#{hex_id(interest_category_id)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 
@@ -76,11 +77,11 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @return [Response] API response containing updated interest category
         # @example Update an interest category title
-        #   interest_categories.update('list123', 'category456', body: {
+        #   interest_categories.update('4ca5becb8d', '355a72bfc3', body: {
         #     title: 'Updated Category Name'
         #   })
         def update(list_id, interest_category_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories/#{interest_category_id}"
+          path = "/lists/#{hex_id(list_id)}/interest-categories/#{hex_id(interest_category_id)}"
           client.patch(path, query: query, body: body, headers: headers)
         end
 
@@ -91,7 +92,7 @@ module MailchimpAPI
         # @param headers [Hash] Optional request headers
         # @yield [Hash] Each interest category
         # @example Iterate through interest categories
-        #   interest_categories.each('list123') do |category|
+        #   interest_categories.each('4ca5becb8d') do |category|
         #     puts category[:title]
         #   end
         def each(list_id, query: nil, body: nil, headers: nil, &block)
