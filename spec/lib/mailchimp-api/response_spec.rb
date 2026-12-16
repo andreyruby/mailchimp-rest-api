@@ -28,6 +28,7 @@ RSpec.describe MailchimpAPI::Response do
       expect(response.body).to eq(foo: "bar")
       expect(response[:foo]).to eq "bar"
       expect(response.fetch(:foo)).to eq "bar"
+      expect(response.json_parse_error).to be_nil
     end
 
     context "with non-parsable body" do
@@ -35,6 +36,16 @@ RSpec.describe MailchimpAPI::Response do
 
       it "returns original http body" do
         expect(response.body).to eq(123)
+        expect(response.json_parse_error).to be_nil
+      end
+    end
+
+    context "with invalid JSON body" do
+      let(:response_body) { "<html>oops</html>" }
+
+      it "returns original http body and parse error" do
+        expect(response.body).to equal response_body
+        expect(response.json_parse_error).to be_a JSON::ParserError
       end
     end
   end
@@ -51,6 +62,7 @@ RSpec.describe MailchimpAPI::Response do
       expect(response.body).to eq(response_body)
       expect(response[:foo]).to be_nil
       expect { response.fetch(:foo) }.to raise_error KeyError
+      expect(response.json_parse_error).to be_nil
     end
   end
 

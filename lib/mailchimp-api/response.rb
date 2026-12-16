@@ -31,6 +31,7 @@ module MailchimpAPI
       @http_headers = nil
       @http_body = nil
       @body = nil
+      @json_parse_error = nil
     end
 
     # Parses JSON body if response body contains JSON or returns original
@@ -40,6 +41,17 @@ module MailchimpAPI
     #   response.body # => { id: "123", name: "Example List" }
     def body
       @body ||= json_response? ? parse_json(http_body) : http_body
+    end
+
+    # Error raised while parsing a JSON body. {#body} then returns the original
+    # http body string.
+    # @return [JSON::ParserError, nil] Parse error, or nil when the body was
+    #   parsed, is not JSON (by content type) or is missing
+    # @example
+    #   response.json_parse_error # => #<JSON::ParserError: unexpected character: 'oops'>
+    def json_parse_error
+      body
+      @json_parse_error
     end
 
     # @return [Integer] HTTP status as Integer
@@ -125,7 +137,10 @@ module MailchimpAPI
     # @api private
     def parse_json(json)
       JSON.parse(json, symbolize_names: true)
-    rescue JSON::ParserError, TypeError
+    rescue JSON::ParserError => error
+      @json_parse_error = error
+      json
+    rescue TypeError # no body
       json
     end
   end
