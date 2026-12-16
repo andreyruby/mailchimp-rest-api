@@ -3,7 +3,7 @@
 RSpec.describe MailchimpAPI::Client do
   subject(:client) { described_class.new(**opts) }
 
-  let(:opts) { {api_key: "APIKEY-DC"} }
+  let(:opts) { {api_key: "APIKEY-us21"} }
   let(:config) { instance_double(MailchimpAPI::Config, retries: "RETRIES", http_opts: "HTTP_OPTS") }
 
   before do
@@ -15,15 +15,38 @@ RSpec.describe MailchimpAPI::Client do
   describe "#new" do
     it "constructs client with provided params" do
       expect(client).to be_a described_class
-      expect(client.instance_variable_get(:@api_key)).to eq "APIKEY-DC"
-      expect(client.instance_variable_get(:@api_url)).to eq "https://DC.api.mailchimp.com/3.0/"
-      expect(client.instance_variable_get(:@authorization_token)).to eq "Bearer APIKEY-DC"
+      expect(client.instance_variable_get(:@api_key)).to eq "APIKEY-us21"
+      expect(client.instance_variable_get(:@api_url)).to eq "https://us21.api.mailchimp.com/3.0/"
+      expect(client.instance_variable_get(:@authorization_token)).to eq "Bearer APIKEY-us21"
       expect(client.instance_variable_get(:@config)).to equal config
     end
 
-    it "shows error if api key has invalid format" do
-      expect { described_class.new(api_key: "foobar") }
-        .to raise_error ArgumentError, "Invalid api_key"
+    it "uses data center after the last dash" do
+      client = described_class.new(api_key: "test-key-us1")
+      expect(client.instance_variable_get(:@api_url)).to eq "https://us1.api.mailchimp.com/3.0/"
+    end
+
+    [
+      nil,
+      "",
+      "foobar",
+      "key-",
+      "-us1",
+      "key-us",
+      "key-1",
+      "key-us1 ",
+      "key-us1\nfoo",
+      "key-us1.attacker.example#",
+      "key-attacker.example?",
+      "key-10.0.0.5:8443/a#",
+      "key-us1/path",
+      "key-us1@attacker.example",
+      "junk key-us1 junk"
+    ].each do |api_key|
+      it "raises error for invalid api_key #{api_key.inspect}" do
+        expect { described_class.new(api_key: api_key) }
+          .to raise_error ArgumentError, "Invalid api_key"
+      end
     end
   end
 
@@ -50,8 +73,8 @@ RSpec.describe MailchimpAPI::Client do
 
           expect(MailchimpAPI::Request).to have_received(:new)
             .with(
-              http_method, path: "path", url: "https://DC.api.mailchimp.com/3.0/",
-              query: "query", body: "body", headers: {"authorization" => "Bearer APIKEY-DC", "foo" => "bar"}
+              http_method, path: "path", url: "https://us21.api.mailchimp.com/3.0/",
+              query: "query", body: "body", headers: {"authorization" => "Bearer APIKEY-us21", "foo" => "bar"}
             )
 
           expect(MailchimpAPI::RequestExecutor).to have_received(:new)
