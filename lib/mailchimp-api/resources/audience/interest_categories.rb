@@ -7,6 +7,7 @@ module MailchimpAPI
     class InterestCategories < Resource
       # Module with endpoints for InterestCategories
       module APIs
+        include PathEscape
         include Pagination::ListEachItemHelper
 
         # List interest categories for a specific list
@@ -18,7 +19,7 @@ module MailchimpAPI
         # @example Get interest categories for a list
         #   interest_categories.list('list123')
         def list(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories"
+          path = "/lists/#{path_escape(list_id)}/interest-categories"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -36,7 +37,7 @@ module MailchimpAPI
         #     type: 'checkboxes'
         #   })
         def create(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories"
+          path = "/lists/#{path_escape(list_id)}/interest-categories"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -50,7 +51,7 @@ module MailchimpAPI
         # @example Get details for an interest category
         #   interest_categories.show('list123', 'category456')
         def show(list_id, interest_category_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories/#{interest_category_id}"
+          path = "/lists/#{path_escape(list_id)}/interest-categories/#{path_escape(interest_category_id)}"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -64,7 +65,7 @@ module MailchimpAPI
         # @example Delete an interest category
         #   interest_categories.delete('list123', 'category456')
         def delete(list_id, interest_category_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories/#{interest_category_id}"
+          path = "/lists/#{path_escape(list_id)}/interest-categories/#{path_escape(interest_category_id)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 
@@ -80,7 +81,7 @@ module MailchimpAPI
         #     title: 'Updated Category Name'
         #   })
         def update(list_id, interest_category_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/interest-categories/#{interest_category_id}"
+          path = "/lists/#{path_escape(list_id)}/interest-categories/#{path_escape(interest_category_id)}"
           client.patch(path, query: query, body: body, headers: headers)
         end
 

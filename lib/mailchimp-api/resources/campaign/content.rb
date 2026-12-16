@@ -7,6 +7,8 @@ module MailchimpAPI
     class Content < Resource
       # Module with endpoints for Campaign::Content APIs
       module APIs
+        include PathEscape
+
         # Get campaign content
         # @param campaign_id [String] The ID of the campaign
         # @param query [Hash] Optional query parameters
@@ -16,7 +18,7 @@ module MailchimpAPI
         # @example Get the the HTML and plain-text content for a campaign.
         #   campaign_content.show('campaign789')
         def show(campaign_id, query: nil, body: nil, headers: nil)
-          path = "/campaigns/#{campaign_id}/content"
+          path = "/campaigns/#{path_escape(campaign_id)}/content"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -31,7 +33,7 @@ module MailchimpAPI
         #     plain_text: 'Plain Text', html: { "<p>Raw HTML</p>" }
         #   })
         def update(campaign_id, query: nil, body: nil, headers: nil)
-          path = "/campaigns/#{campaign_id}/content"
+          path = "/campaigns/#{path_escape(campaign_id)}/content"
           client.put(path, query: query, body: body, headers: headers)
         end
       end

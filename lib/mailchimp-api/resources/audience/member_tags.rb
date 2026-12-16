@@ -7,6 +7,7 @@ module MailchimpAPI
     class MemberTags < Resource
       # Module with endpoints for MemberTags APIs
       module APIs
+        include PathEscape
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
@@ -20,7 +21,7 @@ module MailchimpAPI
         # @example Get tags for a member
         #   member_tags.list('list123', 'user@example.com')
         def list(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
+          path = "/lists/#{path_escape(list_id)}/members/#{subscriber_hash(email)}/tags"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -40,7 +41,7 @@ module MailchimpAPI
         #     ]
         #   })
         def create(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/tags"
+          path = "/lists/#{path_escape(list_id)}/members/#{subscriber_hash(email)}/tags"
           client.post(path, query: query, body: body, headers: headers)
         end
 

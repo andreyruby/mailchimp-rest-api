@@ -10,6 +10,7 @@ module MailchimpAPI
       # @param path [String] Path to append to URL
       # @param query [Hash, nil] Optional query parameters
       # @return [URI] Built URI with query parameters
+      # @raise [ArgumentError] if path leads to another host (the API key must not be sent there)
       # @example
       #   URIBuilder.call(
       #     url: "https://api.mailchimp.com/3.0",
@@ -26,11 +27,17 @@ module MailchimpAPI
             URI.join(url, path)
           end
 
+        raise ArgumentError, "path must lead to #{url}" unless same_origin?(uri, URI(url))
+
         add_query_params(uri, query)
         uri
       end
 
       private
+
+      def same_origin?(uri, base_uri)
+        uri.scheme == base_uri.scheme && uri.host == base_uri.host && uri.port == base_uri.port
+      end
 
       def add_query_params(uri, query)
         return if !query || query.empty?

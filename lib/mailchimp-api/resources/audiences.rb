@@ -6,6 +6,7 @@ module MailchimpAPI
   class Audiences < Resource
     # Module with endpoints for Audiences APIs
     module APIs
+      include PathEscape
       include Pagination::ListEachItemHelper
 
       # List audiences
@@ -41,7 +42,7 @@ module MailchimpAPI
       # @example Get details for an audience
       #   audiences.show('audience789')
       def show(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{path_escape(list_id)}"
         client.get(path, query: query, body: body, headers: headers)
       end
 
@@ -54,7 +55,7 @@ module MailchimpAPI
       # @example Delete an audience
       #   audiences.delete('audience789')
       def delete(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{path_escape(list_id)}"
         client.delete(path, query: query, body: body, headers: headers)
       end
 
@@ -69,7 +70,7 @@ module MailchimpAPI
       #     name: 'Updated Audience Name'
       #   })
       def update(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{path_escape(list_id)}"
         client.patch(path, query: query, body: body, headers: headers)
       end
 
@@ -85,7 +86,7 @@ module MailchimpAPI
       #     update_existing: true
       #   })
       def batch_update_members(list_id, query: nil, body: nil, headers: nil)
-        path = "/lists/#{list_id}"
+        path = "/lists/#{path_escape(list_id)}"
         client.post(path, query: query, body: body, headers: headers)
       end
 

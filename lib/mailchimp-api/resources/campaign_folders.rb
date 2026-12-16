@@ -6,6 +6,7 @@ module MailchimpAPI
   class CampaignFolders < Resource
     # Module with endpoints for CampaignFolders APIs
     module APIs
+      include PathEscape
       include Pagination::ListEachItemHelper
 
       # List campaign folders
@@ -42,7 +43,7 @@ module MailchimpAPI
       # @example Get details for a campaign folder
       #   campaign_folders.show('folder789')
       def show(folder_id, query: nil, body: nil, headers: nil)
-        path = "/campaign-folders/#{folder_id}"
+        path = "/campaign-folders/#{path_escape(folder_id)}"
         client.get(path, query: query, body: body, headers: headers)
       end
 
@@ -55,7 +56,7 @@ module MailchimpAPI
       # @example Delete a campaign folder
       #   campaign_folders.delete('folder789')
       def delete(folder_id, query: nil, body: nil, headers: nil)
-        path = "/campaign-folders/#{folder_id}"
+        path = "/campaign-folders/#{path_escape(folder_id)}"
         client.delete(path, query: query, body: body, headers: headers)
       end
 
@@ -70,7 +71,7 @@ module MailchimpAPI
       #     name: 'Updated Interest Name'
       #   })
       def update(folder_id, query: nil, body: nil, headers: nil)
-        path = "/campaign-folders/#{folder_id}"
+        path = "/campaign-folders/#{path_escape(folder_id)}"
         client.patch(path, query: query, body: body, headers: headers)
       end
 

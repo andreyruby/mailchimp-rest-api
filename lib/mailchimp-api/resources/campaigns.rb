@@ -6,6 +6,7 @@ module MailchimpAPI
   class Campaigns < Resource
     # Module with endpoints for Campaigns APIs
     module APIs
+      include PathEscape
       include Pagination::ListEachItemHelper
 
       # List campaigns
@@ -41,7 +42,7 @@ module MailchimpAPI
       # @example Get details for a campaign
       #   campaigns.show('campaign789')
       def show(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}"
+        path = "/campaigns/#{path_escape(campaign_id)}"
         client.get(path, query: query, body: body, headers: headers)
       end
 
@@ -54,7 +55,7 @@ module MailchimpAPI
       # @example Delete a campaign
       #   campaigns.delete('campaign789')
       def delete(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}"
+        path = "/campaigns/#{path_escape(campaign_id)}"
         client.delete(path, query: query, body: body, headers: headers)
       end
 
@@ -69,7 +70,7 @@ module MailchimpAPI
       #     settings: { title: 'Updated Title' }
       #   })
       def update(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}"
+        path = "/campaigns/#{path_escape(campaign_id)}"
         client.patch(path, query: query, body: body, headers: headers)
       end
 
@@ -98,7 +99,7 @@ module MailchimpAPI
       # @example Cancel sending campaign
       #   campaigns.cancel_send('campaign789')
       def cancel_send(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/cancel-send"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/cancel-send"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -114,7 +115,7 @@ module MailchimpAPI
       # @example Send campaign
       #   campaigns.action_send('campaign789')
       def action_send(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/send"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/send"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -130,7 +131,7 @@ module MailchimpAPI
       # @example Schedule campaign
       #   campaigns.schedule('campaign789')
       def schedule(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/schedule"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/schedule"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -145,7 +146,7 @@ module MailchimpAPI
       # @example Unschedule campaign
       #   campaigns.unschedule('campaign789')
       def unschedule(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/unschedule"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/unschedule"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -159,7 +160,7 @@ module MailchimpAPI
       # @example Pause campaign
       #   campaigns.pause('campaign789')
       def pause(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/pause"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/pause"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -173,7 +174,7 @@ module MailchimpAPI
       # @example Resume campaign
       #   campaigns.resume('campaign789')
       def resume(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/resume"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/resume"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -188,7 +189,7 @@ module MailchimpAPI
       # @example Replicate campaign
       #   campaigns.replicate('campaign789')
       def replicate(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/replicate"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/replicate"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -202,7 +203,7 @@ module MailchimpAPI
       # @example Send test email
       #   campaigns.test('campaign789', body: { test_emails: ["user1@example.com"], send_type: "html" })
       def test(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/test"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/test"
         client.post(path, query: query, body: body, headers: headers)
       end
 
@@ -217,7 +218,7 @@ module MailchimpAPI
       # @example Resend campaign to new subscribers
       #   campaigns.resend('campaign789', body: { shortcut_type: 'to_new_subscribers' })
       def resend(campaign_id, query: nil, body: nil, headers: nil)
-        path = "/campaigns/#{campaign_id}/actions/create-resend"
+        path = "/campaigns/#{path_escape(campaign_id)}/actions/create-resend"
         client.post(path, query: query, body: body, headers: headers)
       end
     end

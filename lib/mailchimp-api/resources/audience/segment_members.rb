@@ -7,6 +7,7 @@ module MailchimpAPI
     class SegmentMembers < Resource
       # Module with endpoints for SegmentMembers APIs
       module APIs
+        include PathEscape
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
@@ -20,7 +21,7 @@ module MailchimpAPI
         # @example Get members in a segment
         #   segment_members.list('list123', 'segment456')
         def list(list_id, segment_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments/#{segment_id}/members"
+          path = "/lists/#{path_escape(list_id)}/segments/#{path_escape(segment_id)}/members"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -36,7 +37,7 @@ module MailchimpAPI
         #     email_address: 'new@example.com'
         #   })
         def create(list_id, segment_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments/#{segment_id}/members"
+          path = "/lists/#{path_escape(list_id)}/segments/#{path_escape(segment_id)}/members"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -51,7 +52,7 @@ module MailchimpAPI
         # @example Remove a member from a segment
         #   segment_members.delete('list123', 'segment456', 'user@example.com')
         def delete(list_id, segment_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments/#{segment_id}/members/#{subscriber_hash(email)}"
+          path = "/lists/#{path_escape(list_id)}/segments/#{path_escape(segment_id)}/members/#{subscriber_hash(email)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 

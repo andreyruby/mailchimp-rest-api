@@ -24,6 +24,25 @@ RSpec.shared_examples "endpoint" do |http_method:, path:, api_method:, path_args
     end
   end
 
+  describe "#{described_class}##{api_method} with unsafe IDs" do
+    let(:client) { instance_double(MailchimpAPI::Client, http_method => "RESPONSE") }
+    let(:resource) { described_class.new(client) }
+    let(:unsafe_args) { path_args.to_h { |name, value| [name, (name == :email) ? value : "../x?y#z"] } }
+
+    let(:expected_unsafe_path) do
+      injected_args = unsafe_args.transform_values { "..%2Fx%3Fy%23z" }
+      injected_args[:subscriber_hash] = Digest::MD5.hexdigest(path_args[:email].downcase) if path_args.key?(:email)
+      format(path, injected_args)
+    end
+
+    it "escapes IDs in path" do
+      resource.public_send(api_method, *unsafe_args.values)
+
+      expect(client).to have_received(http_method)
+        .with(expected_unsafe_path, query: nil, body: nil, headers: nil)
+    end
+  end
+
   describe "#{described_class}.#{api_method}" do
     let(:resource) { described_class }
     let(:client) { instance_double(MailchimpAPI::Client, http_method => "RESPONSE") }

@@ -7,6 +7,7 @@ module MailchimpAPI
     class Webhooks < Resource
       # Module with endpoints for Webhooks APIs
       module APIs
+        include PathEscape
         include Pagination::ListEachItemHelper
 
         # List webhooks for a specific list
@@ -18,7 +19,7 @@ module MailchimpAPI
         # @example Get webhooks for a list
         #   webhooks.list('list123')
         def list(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks"
+          path = "/lists/#{path_escape(list_id)}/webhooks"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -36,7 +37,7 @@ module MailchimpAPI
         #     events: { subscribe: true }
         #   })
         def create(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks"
+          path = "/lists/#{path_escape(list_id)}/webhooks"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -50,7 +51,7 @@ module MailchimpAPI
         # @example Get details for a webhook
         #   webhooks.show('list123', 'webhook456')
         def show(list_id, webhook_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks/#{webhook_id}"
+          path = "/lists/#{path_escape(list_id)}/webhooks/#{path_escape(webhook_id)}"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -64,7 +65,7 @@ module MailchimpAPI
         # @example Delete a webhook
         #   webhooks.delete('list123', 'webhook456')
         def delete(list_id, webhook_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks/#{webhook_id}"
+          path = "/lists/#{path_escape(list_id)}/webhooks/#{path_escape(webhook_id)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 
@@ -80,7 +81,7 @@ module MailchimpAPI
         #     events: { subscribe: true, unsubscribe: true }
         #   })
         def update(list_id, webhook_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/webhooks/#{webhook_id}"
+          path = "/lists/#{path_escape(list_id)}/webhooks/#{path_escape(webhook_id)}"
           client.patch(path, query: query, body: body, headers: headers)
         end
 

@@ -7,6 +7,7 @@ module MailchimpAPI
     class Segments < Resource
       # Module with endpoints for Segments APIs
       module APIs
+        include PathEscape
         include Pagination::ListEachItemHelper
 
         # List segments for a specific list
@@ -18,7 +19,7 @@ module MailchimpAPI
         # @example Get segments for a list
         #   segments.list('list123')
         def list(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments"
+          path = "/lists/#{path_escape(list_id)}/segments"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -36,7 +37,7 @@ module MailchimpAPI
         #     static_segment: ['user1@example.com', 'user2@example.com']
         #   })
         def create(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments"
+          path = "/lists/#{path_escape(list_id)}/segments"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -50,7 +51,7 @@ module MailchimpAPI
         # @example Get details for a segment
         #   segments.show('list123', 'segment456')
         def show(list_id, segment_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments/#{segment_id}"
+          path = "/lists/#{path_escape(list_id)}/segments/#{path_escape(segment_id)}"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -66,7 +67,7 @@ module MailchimpAPI
         #     name: 'Updated Segment Name'
         #   })
         def update(list_id, segment_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments/#{segment_id}"
+          path = "/lists/#{path_escape(list_id)}/segments/#{path_escape(segment_id)}"
           client.patch(path, query: query, body: body, headers: headers)
         end
 
@@ -80,7 +81,7 @@ module MailchimpAPI
         # @example Delete a segment
         #   segments.delete('list123', 'segment456')
         def delete(list_id, segment_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments/#{segment_id}"
+          path = "/lists/#{path_escape(list_id)}/segments/#{path_escape(segment_id)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 
@@ -99,7 +100,7 @@ module MailchimpAPI
         #     members_to_remove: ['old@example.com']
         #   })
         def batch_add_or_remove_members(list_id, segment_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/segments/#{segment_id}"
+          path = "/lists/#{path_escape(list_id)}/segments/#{path_escape(segment_id)}"
           client.post(path, query: query, body: body, headers: headers)
         end
 

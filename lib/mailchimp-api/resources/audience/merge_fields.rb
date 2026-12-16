@@ -7,6 +7,7 @@ module MailchimpAPI
     class MergeFields < Resource
       # Module with endpoints for MergeFields APIs
       module APIs
+        include PathEscape
         include Pagination::ListEachItemHelper
 
         # List merge fields for a specific list
@@ -18,7 +19,7 @@ module MailchimpAPI
         # @example Get merge fields for a list
         #   merge_fields.list('list123')
         def list(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/merge-fields"
+          path = "/lists/#{path_escape(list_id)}/merge-fields"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -36,7 +37,7 @@ module MailchimpAPI
         #     public: false
         #   })
         def create(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/merge-fields"
+          path = "/lists/#{path_escape(list_id)}/merge-fields"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -50,7 +51,7 @@ module MailchimpAPI
         # @example Get details for a merge field
         #   merge_fields.show('list123', 'mergefield456')
         def show(list_id, merge_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/merge-fields/#{merge_id}"
+          path = "/lists/#{path_escape(list_id)}/merge-fields/#{path_escape(merge_id)}"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -66,7 +67,7 @@ module MailchimpAPI
         #     name: 'Updated Merge Field Name'
         #   })
         def update(list_id, merge_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/merge-fields/#{merge_id}"
+          path = "/lists/#{path_escape(list_id)}/merge-fields/#{path_escape(merge_id)}"
           client.patch(path, query: query, body: body, headers: headers)
         end
 
@@ -80,7 +81,7 @@ module MailchimpAPI
         # @example Delete a merge field
         #   merge_fields.delete('list123', 'mergefield456')
         def delete(list_id, merge_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/merge-fields/#{merge_id}"
+          path = "/lists/#{path_escape(list_id)}/merge-fields/#{path_escape(merge_id)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 

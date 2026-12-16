@@ -8,6 +8,7 @@ module MailchimpAPI
     class Members < Resource
       # Module with endpoints for Members APIs
       module APIs
+        include PathEscape
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
@@ -24,7 +25,7 @@ module MailchimpAPI
         # @example Get members 11-20
         #   members.list('list123', query: { count: 10, offset: 10 })
         def list(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members"
+          path = "/lists/#{path_escape(list_id)}/members"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -44,7 +45,7 @@ module MailchimpAPI
         #     merge_fields: { FNAME: 'John', LNAME: 'Doe' }
         #   })
         def create(list_id, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members"
+          path = "/lists/#{path_escape(list_id)}/members"
           client.post(path, query: query, body: body, headers: headers)
         end
 
@@ -58,7 +59,7 @@ module MailchimpAPI
         # @example Get member details
         #   members.show('list123', 'user@example.com')
         def show(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}"
+          path = "/lists/#{path_escape(list_id)}/members/#{subscriber_hash(email)}"
           client.get(path, query: query, body: body, headers: headers)
         end
 
@@ -72,7 +73,7 @@ module MailchimpAPI
         # @example Archive a member
         #   members.archive('list123', 'user@example.com')
         def archive(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}"
+          path = "/lists/#{path_escape(list_id)}/members/#{subscriber_hash(email)}"
           client.delete(path, query: query, body: body, headers: headers)
         end
 
@@ -88,7 +89,7 @@ module MailchimpAPI
         #     status: 'unsubscribed'
         #   })
         def update(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}"
+          path = "/lists/#{path_escape(list_id)}/members/#{subscriber_hash(email)}"
           client.patch(path, query: query, body: body, headers: headers)
         end
 
@@ -105,7 +106,7 @@ module MailchimpAPI
         #     merge_fields: { FNAME: 'Updated Name' }
         #   })
         def add_or_update(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}"
+          path = "/lists/#{path_escape(list_id)}/members/#{subscriber_hash(email)}"
           client.put(path, query: query, body: body, headers: headers)
         end
 
@@ -119,7 +120,7 @@ module MailchimpAPI
         # @example Permanently delete a member
         #   members.delete_permanent('list123', 'user@example.com')
         def delete_permanent(list_id, email, query: nil, body: nil, headers: nil)
-          path = "/lists/#{list_id}/members/#{subscriber_hash(email)}/actions/delete-permanent"
+          path = "/lists/#{path_escape(list_id)}/members/#{subscriber_hash(email)}/actions/delete-permanent"
           client.post(path, query: query, body: body, headers: headers)
         end
 
