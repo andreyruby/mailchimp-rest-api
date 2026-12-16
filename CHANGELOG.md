@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
 - Validate the data center part of `api_key` (`<token>-<dc>`, e.g. `-us21`)
   strictly: it is used in the API host name, and a crafted key could send
   requests and the key to another host
