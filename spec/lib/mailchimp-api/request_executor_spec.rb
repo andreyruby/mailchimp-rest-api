@@ -106,10 +106,29 @@ RSpec.describe MailchimpAPI::RequestExecutor do
       it("sleeps for Retry-After") { expect_sleep(3) }
     end
 
+    context "with delay equal to max_retry_after" do
+      let(:retry_after) { "10" }
+
+      it("sleeps for Retry-After") { expect_sleep(10) }
+    end
+
     context "with delay above max_retry_after" do
       let(:retry_after) { "60" }
 
-      it("sleeps for max_retry_after") { expect_sleep(10) }
+      it "raises error without retrying" do
+        expect { execute }.to raise_error MailchimpAPI::Errors::TooManyRequests
+        expect(a_request(:get, uri)).to have_been_made.once
+        expect(executer).not_to have_received(:sleep)
+      end
+    end
+
+    context "with HTTP date beyond max_retry_after" do
+      let(:retry_after) { (Time.now + 60).httpdate }
+
+      it "raises error without retrying" do
+        expect { execute }.to raise_error MailchimpAPI::Errors::TooManyRequests
+        expect(a_request(:get, uri)).to have_been_made.once
+      end
     end
 
     context "without Retry-After header" do

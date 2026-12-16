@@ -50,12 +50,14 @@ module MailchimpAPI
       will_retry = retries[:enabled] && !retries_limit_reached?(retry_number)
       raise NetworkErrorBuilder.call(request: request, error: error) unless will_retry
 
-      retry_request(retry_number)
+      retry_request(retry_number, retry_sleep_seconds(retry_number))
     end
 
     def handle_failed_response(response, retry_number)
-      will_retry = retries[:enabled] && retryable?(response, retry_number)
-      will_retry ? retry_request(retry_number, response) : response
+      return response unless retries[:enabled] && retryable?(response, retry_number)
+
+      sleep_time = retry_sleep_seconds(retry_number, response)
+      sleep_time ? retry_request(retry_number, sleep_time) : response
     end
 
     def execute_net_http_request
@@ -71,8 +73,7 @@ module MailchimpAPI
       Response.new(http_response, request: request)
     end
 
-    def retry_request(current_retry_number, response = nil)
-      sleep_time = retry_sleep_seconds(current_retry_number, response)
+    def retry_request(current_retry_number, sleep_time)
       sleep(sleep_time) if sleep_time.positive?
       execute_request(retry_number: current_retry_number + 1)
     end
@@ -81,18 +82,20 @@ module MailchimpAPI
       retry_number >= retries[:count]
     end
 
+    # Seconds to sleep before the next retry, or nil to give up retrying.
     # Configured sleep, or the response's Retry-After when it is longer.
-    # Retry-After is honoured only when retries[:max_retry_after] is set, and
-    # capped by it.
-    def retry_sleep_seconds(current_retry_number, response)
+    # Retry-After is honoured only when retries[:max_retry_after] is set; when
+    # it asks to wait longer than that, retrying earlier is pointless, so we
+    # give up.
+    def retry_sleep_seconds(current_retry_number, response = nil)
       seconds_per_retry = retries[:sleep]
       configured = seconds_per_retry[current_retry_number] || seconds_per_retry.last || 1
 
       max_retry_after = retries[:max_retry_after]
       retry_after = max_retry_after && response && retry_after_seconds(response)
       return configured unless retry_after
+      return if retry_after > max_retry_after
 
-      retry_after = [retry_after, max_retry_after].min
       [configured, retry_after].max # never shorter than configured sleep
     end
 
