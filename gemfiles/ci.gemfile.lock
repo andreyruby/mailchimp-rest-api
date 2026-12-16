@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    mailchimp-rest-api (0.6.0)
+    mailchimp-rest-api (0.7.0)
 
 GEM
   remote: https://rubygems.org/
