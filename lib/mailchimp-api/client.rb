@@ -7,21 +7,27 @@ module MailchimpAPI
     # Current API version
     API_VERSION = MailchimpAPI::API_VERSION
 
+    # API key format: <token>-<dc>, where <dc> is the data center, e.g. "us21".
+    # The data center becomes part of the API host name, so it is validated strictly.
+    API_KEY_FORMAT = /\A[\w-]+-(?<dc>[a-z]+\d+)\z/i
+
     include APIMethods
     include BatchMethods
 
     # Initializes a new Mailchimp API client
-    # @param api_key [String] Mailchimp API key in format <token>-<dc>
+    # @param api_key [String] Mailchimp API key in format <token>-<dc>, where <dc> is the data center, e.g. "us21"
     # @param http_opts [Hash] Optional HTTP client configuration
     # @param retries [Hash] Optional retry configuration (:enabled, :count, :sleep, :max_retry_after).
     #   Set :max_retry_after (seconds) to honour Retry-After headers up to that delay; a longer Retry-After stops
     #   retrying. nil (default) ignores Retry-After
     # @raise [ArgumentError] if api_key is invalid
     # @example
-    #   client = MailchimpAPI::Client.new(api_key: "your-api-key-here")
+    #   client = MailchimpAPI::Client.new(api_key: "your-api-key-us21")
     def initialize(api_key:, http_opts: nil, retries: nil)
-      raise ArgumentError, "Invalid api_key" unless /\w+-\w+/.match?(api_key) # <token>-<dc>
-      dc = api_key.split("-", 2).last # initial api_key must have format
+      match = API_KEY_FORMAT.match(api_key)
+      raise ArgumentError, "Invalid api_key" unless match
+
+      dc = match[:dc]
 
       @api_key = api_key
       @api_url = "https://#{dc}.api.mailchimp.com/#{API_VERSION}/"
