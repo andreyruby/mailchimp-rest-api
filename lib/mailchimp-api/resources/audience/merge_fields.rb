@@ -7,7 +7,7 @@ module MailchimpAPI
     class MergeFields < Resource
       # Module with endpoints for MergeFields APIs
       module APIs
-        include PathEscape
+        include MailchimpAPI::Utils
         include Pagination::ListEachItemHelper
 
         # List merge fields for a specific list

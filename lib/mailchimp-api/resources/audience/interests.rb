@@ -7,7 +7,7 @@ module MailchimpAPI
     class Interests < Resource
       # Module with endpoints for Interests APIs
       module APIs
-        include PathEscape
+        include MailchimpAPI::Utils
         include Pagination::ListEachItemHelper
 
         # List interests in a specific interest category

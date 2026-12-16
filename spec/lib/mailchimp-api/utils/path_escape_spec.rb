@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe MailchimpAPI::PathEscape do
+RSpec.describe MailchimpAPI::Utils::PathEscape do
   describe ".call" do
     {
       "abc123" => "abc123",
