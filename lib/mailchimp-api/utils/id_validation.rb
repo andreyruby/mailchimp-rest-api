@@ -19,34 +19,36 @@ module MailchimpAPI
       # Numeric ID format
       NUMERIC_ID = /\A\d+\z/
 
-      # Validates hexadecimal ID
-      # @param value [String] ID, e.g. "4ca5becb8d"
-      # @return [String] ID as a string
-      # @raise [ArgumentError] if ID is not hexadecimal
-      # @example
-      #   MailchimpAPI::Utils::IDValidation.hex("4ca5becb8d") # => "4ca5becb8d"
-      def self.hex(value)
-        validate(value, HEX_ID, "hexadecimal")
-      end
+      class << self
+        # Validates hexadecimal ID
+        # @param value [String] ID, e.g. "4ca5becb8d"
+        # @return [String] ID as a string
+        # @raise [ArgumentError] if ID is not hexadecimal
+        # @example
+        #   MailchimpAPI::Utils::IDValidation.hex("4ca5becb8d") # => "4ca5becb8d"
+        def hex(value)
+          validate(value, HEX_ID, "hexadecimal")
+        end
 
-      # Validates numeric ID
-      # @param value [Integer, String] ID, e.g. 42 or "42"
-      # @return [String] ID as a string
-      # @raise [ArgumentError] if ID is not a non-negative integer
-      # @example
-      #   MailchimpAPI::Utils::IDValidation.numeric(42) # => "42"
-      def self.numeric(value)
-        validate(value, NUMERIC_ID, "numeric")
-      end
+        # Validates numeric ID
+        # @param value [Integer, String] ID, e.g. 42 or "42"
+        # @return [String] ID as a string
+        # @raise [ArgumentError] if ID is not a non-negative integer
+        # @example
+        #   MailchimpAPI::Utils::IDValidation.numeric(42) # => "42"
+        def numeric(value)
+          validate(value, NUMERIC_ID, "numeric")
+        end
 
-      # @api private
-      def self.validate(value, format, format_name)
-        id = value.to_s
-        raise ArgumentError, "Invalid ID #{value.inspect}: must be #{format_name}" unless format.match?(id)
+        private
 
-        id
+        def validate(value, format, format_name)
+          id = value.to_s
+          raise ArgumentError, "Invalid ID #{value.inspect}: must be #{format_name}" unless format.match?(id)
+
+          id
+        end
       end
-      private_class_method :validate
 
       private
 
