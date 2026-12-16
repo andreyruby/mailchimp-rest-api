@@ -33,7 +33,7 @@ jobs:
 
     steps:
       # https://github.com/actions/checkout
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # https://github.com/ruby/setup-ruby
       - name: Set up Ruby
