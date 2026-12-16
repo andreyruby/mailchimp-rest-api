@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
 - Drop support for end-of-life Rubies: Ruby 3.3 or newer is now required
 - Fix reading gzip-compressed error responses. Requests had no
   `Accept-Encoding`, Mailchimp answered errors with gzip, and `error_title`,
