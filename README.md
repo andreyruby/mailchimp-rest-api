@@ -302,6 +302,13 @@ To run tests:
 bundle exec rspec
 ```
 
+To run the live smoke test against the real Mailchimp API (it triggers errors
+with the `X-Trigger-Error` header and does not change any data):
+
+```bash
+MAILCHIMP_LIVE_TEST_API_KEY=<key>-<dc> bundle exec rspec spec/live
+```
+
 To run linters:
 
 ```bash

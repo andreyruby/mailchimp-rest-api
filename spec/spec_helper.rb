@@ -20,4 +20,7 @@ RSpec.configure do |config|
   config.expect_with :rspec do |c|
     c.syntax = :expect
   end
+
+  # Live specs (spec/live) call the real Mailchimp API; opt in with an API key
+  config.filter_run_excluding live: true unless ENV["MAILCHIMP_LIVE_TEST_API_KEY"]
 end
