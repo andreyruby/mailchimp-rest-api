@@ -95,6 +95,14 @@ module MailchimpAPI
       execute(Net::HTTP::Delete, path, query: query, body: body, headers: headers)
     end
 
+    # Instance representation string. Default was overwritten to hide the API key
+    # @return [String] String representation of the client
+    # @example
+    #   client.inspect # => "#<MailchimpAPI::Client https://us21.api.mailchimp.com/3.0/>"
+    def inspect
+      "#<#{self.class.name} #{api_url}>"
+    end
+
     private
 
     attr_reader :api_key

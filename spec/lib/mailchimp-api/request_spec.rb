@@ -133,4 +133,22 @@ RSpec.describe MailchimpAPI::Request do
       expect(request.body).to eq({a: 1}.to_json)
     end
   end
+
+  describe "#inspect" do
+    let(:path) { "/3.0/lists" }
+    let(:query) { {query: "user@example.com"} }
+    let(:body) { {email_address: "user@example.com"} }
+    let(:headers) { {"authorization" => "Bearer SECRET-us21"} }
+
+    it "shows method and path only" do
+      expect(request.inspect).to eq "#<MailchimpAPI::Request GET /3.0/lists>"
+    end
+
+    it "hides API key and data in pretty print" do
+      printed = PP.pp(request, +"")
+
+      expect(printed).not_to include("SECRET")
+      expect(printed).not_to include("user@example.com")
+    end
+  end
 end
