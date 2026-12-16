@@ -92,6 +92,8 @@ You can configure various HTTP options that are passed to `Net::HTTP.start`. Com
 - `read_timeout`
 - `write_timeout`
 - `open_timeout`
+- `response_body_encoding` - `true` by default: response bodies use the
+  response's charset (Mailchimp sends UTF-8). Set `false` for binary strings.
 
 ## API Usage
 

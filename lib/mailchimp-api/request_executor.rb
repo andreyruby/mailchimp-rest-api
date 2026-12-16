@@ -60,7 +60,8 @@ module MailchimpAPI
       uri = request.uri
 
       http_response =
-        Net::HTTP.start(uri.hostname, uri.port, use_ssl: true, **http_opts) do |http|
+        # response_body_encoding: body string gets the response charset (e.g. UTF-8)
+        Net::HTTP.start(uri.hostname, uri.port, use_ssl: true, response_body_encoding: true, **http_opts) do |http|
           http.max_retries = 0 # we have custom retries logic
           http.request(request.http_request)
         end
