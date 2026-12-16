@@ -7,7 +7,7 @@ module MailchimpAPI
     class Segments < Resource
       # Module with endpoints for Segments APIs
       module APIs
-        include MailchimpAPI::Utils
+        include MailchimpAPI::Utils::PathEscape
         include Pagination::ListEachItemHelper
 
         # List segments for a specific list

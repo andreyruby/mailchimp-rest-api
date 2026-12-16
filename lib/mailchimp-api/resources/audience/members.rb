@@ -8,7 +8,7 @@ module MailchimpAPI
     class Members < Resource
       # Module with endpoints for Members APIs
       module APIs
-        include MailchimpAPI::Utils
+        include MailchimpAPI::Utils::PathEscape
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 

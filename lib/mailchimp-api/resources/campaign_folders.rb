@@ -6,7 +6,7 @@ module MailchimpAPI
   class CampaignFolders < Resource
     # Module with endpoints for CampaignFolders APIs
     module APIs
-      include MailchimpAPI::Utils
+      include MailchimpAPI::Utils::PathEscape
       include Pagination::ListEachItemHelper
 
       # List campaign folders

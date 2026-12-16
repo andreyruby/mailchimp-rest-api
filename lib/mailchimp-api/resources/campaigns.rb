@@ -6,7 +6,7 @@ module MailchimpAPI
   class Campaigns < Resource
     # Module with endpoints for Campaigns APIs
     module APIs
-      include MailchimpAPI::Utils
+      include MailchimpAPI::Utils::PathEscape
       include Pagination::ListEachItemHelper
 
       # List campaigns

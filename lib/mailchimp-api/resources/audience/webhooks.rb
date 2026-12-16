@@ -7,7 +7,7 @@ module MailchimpAPI
     class Webhooks < Resource
       # Module with endpoints for Webhooks APIs
       module APIs
-        include MailchimpAPI::Utils
+        include MailchimpAPI::Utils::PathEscape
         include Pagination::ListEachItemHelper
 
         # List webhooks for a specific list

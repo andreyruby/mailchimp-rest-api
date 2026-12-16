@@ -6,7 +6,7 @@ module MailchimpAPI
   class Audiences < Resource
     # Module with endpoints for Audiences APIs
     module APIs
-      include MailchimpAPI::Utils
+      include MailchimpAPI::Utils::PathEscape
       include Pagination::ListEachItemHelper
 
       # List audiences

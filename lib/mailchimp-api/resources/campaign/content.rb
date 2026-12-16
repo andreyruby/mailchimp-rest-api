@@ -7,7 +7,7 @@ module MailchimpAPI
     class Content < Resource
       # Module with endpoints for Campaign::Content APIs
       module APIs
-        include MailchimpAPI::Utils
+        include MailchimpAPI::Utils::PathEscape
 
         # Get campaign content
         # @param campaign_id [String] The ID of the campaign

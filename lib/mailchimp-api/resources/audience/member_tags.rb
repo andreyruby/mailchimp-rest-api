@@ -7,7 +7,7 @@ module MailchimpAPI
     class MemberTags < Resource
       # Module with endpoints for MemberTags APIs
       module APIs
-        include MailchimpAPI::Utils
+        include MailchimpAPI::Utils::PathEscape
         include Pagination::ListEachItemHelper
         include MailchimpAPI::Audience::Utils
 
