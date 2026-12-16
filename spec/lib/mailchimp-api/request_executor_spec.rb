@@ -177,4 +177,70 @@ RSpec.describe MailchimpAPI::RequestExecutor do
       end
     end
   end
+
+  context "with response charset (real Net::HTTP)" do
+    let(:server) do
+      RawHTTPServer.new(status: response_status, headers: {"content-type" => content_type}, body: response_body)
+    end
+
+    let(:request) { MailchimpAPI::Request.new(Net::HTTP::Get, url: server.url, path: "/lists") }
+    let(:http_opts) { {use_ssl: false} }
+    let(:response_status) { "200 OK" }
+    let(:content_type) { "application/json; charset=utf-8" }
+    let(:response_body) { JSON.dump(name: "Café ☕") }
+
+    around do |example|
+      WebMock.disable_net_connect!(allow_localhost: true)
+      example.run
+    ensure
+      WebMock.disable_net_connect!
+    end
+
+    it "returns body in response charset" do
+      response = server.serve { execute }
+
+      expect(response.http_body.encoding).to eq Encoding::UTF_8
+      expect(response.http_body).to eq response_body
+      expect(response.body).to eq(name: "Café ☕")
+    end
+
+    context "with error response" do
+      let(:response_status) { "400 Bad Request" }
+      let(:response_body) { JSON.dump(title: "Café", detail: "Ünïcödé ☕") }
+
+      it "builds UTF-8 error message" do
+        error = nil
+        server.serve do
+          execute
+        rescue MailchimpAPI::Errors::BadRequest => e
+          error = e
+        end
+
+        expect(error.error_detail).to eq "Ünïcödé ☕"
+        expect(error.message).to eq "400 Bad Request\n  #{response_body}"
+        expect(error.message.encoding).to eq Encoding::UTF_8
+      end
+    end
+
+    context "without charset" do
+      let(:content_type) { "application/json" }
+
+      it "returns binary body" do
+        response = server.serve { execute }
+
+        expect(response.http_body.encoding).to eq Encoding::BINARY
+        expect(response.body).to eq(name: "Café ☕")
+      end
+    end
+
+    context "when response_body_encoding is turned off in http_opts" do
+      let(:http_opts) { {use_ssl: false, response_body_encoding: false} }
+
+      it "returns binary body" do
+        response = server.serve { execute }
+
+        expect(response.http_body.encoding).to eq Encoding::BINARY
+      end
+    end
+  end
 end

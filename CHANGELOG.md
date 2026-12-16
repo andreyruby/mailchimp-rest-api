@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Response bodies use the response charset (UTF-8) instead of binary strings;
+  set `http_opts: {response_body_encoding: false}` for the old behavior
+
 ## [0.6.0] - 2026-12-16
 
 - Drop support for end-of-life Rubies: Ruby 3.3 or newer is now required
