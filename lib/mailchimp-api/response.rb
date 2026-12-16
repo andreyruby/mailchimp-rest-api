@@ -99,9 +99,9 @@ module MailchimpAPI
       !success?
     end
 
-    # Checks if response status code is retriable (5xx, 409, 429)
+    # Checks if response status code is retriable (5xx, 429)
     # @api private
-    # @return [Boolean] Returns true if status code is retriable (5xx, 409, 429)
+    # @return [Boolean] Returns true if status code is retriable (5xx, 429)
     def retryable?
       failed? && RETRYABLE_RESPONSES.any? { |retryable_class| http_response.is_a?(retryable_class) }
     end
