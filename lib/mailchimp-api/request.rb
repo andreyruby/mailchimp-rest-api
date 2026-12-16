@@ -98,7 +98,7 @@ module MailchimpAPI
 
     # @api private
     def build_http_request(http_method, uri:, body:, headers:)
-      http_request = http_method.new(uri, "accept-encoding" => nil, "content-type" => "application/json")
+      http_request = http_method.new(uri, "content-type" => "application/json")
 
       headers.each { |key, value| http_request[key] = value }
       http_request.body = body

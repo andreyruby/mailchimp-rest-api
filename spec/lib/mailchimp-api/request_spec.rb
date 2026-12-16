@@ -18,6 +18,22 @@ RSpec.describe MailchimpAPI::Request do
     expect(http_request["content-type"]).to eq "application/json"
   end
 
+  it "accepts compressed responses and lets Net::HTTP decompress them" do
+    http_request = request.http_request
+    expect(http_request["accept-encoding"]).to eq "gzip;q=1.0,deflate;q=0.6,identity;q=0.3"
+    expect(http_request.decode_content).to be true
+  end
+
+  context "with custom accept-encoding header" do
+    let(:headers) { {"Accept-Encoding" => "identity"} }
+
+    it "sends provided header and turns off decompression" do
+      http_request = request.http_request
+      expect(http_request["accept-encoding"]).to eq "identity"
+      expect(http_request.decode_content).to be false
+    end
+  end
+
   context "with query parameters" do
     let(:query) { {one: 1, two: 2} }
 
